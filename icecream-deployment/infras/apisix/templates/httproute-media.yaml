@@ -1,8 +1,8 @@
-{{- if eq .Values.profile "internal" }}
+{{- if and (eq .Values.profile "internal") .Values.externalRoutes.media.enabled }}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: {{ .Chart.Name }}-external-route-media
+  name: {{ .Chart.Name }}-media
   namespace: {{ .Values.externalRoutes.media.gatewayNamespace }}
   labels: {{- include "a6g.labels" . | nindent 4 }}
 spec:
@@ -26,6 +26,6 @@ spec:
         - kind: Service
           name: {{ .Values.externalRoutes.media.backendHostname }}
           port: {{ .Values.externalRoutes.media.backendPort }}
-          namespace: {{ .Release.Namespace }}
+          namespace: {{ .Values.externalRoutes.media.backendNamespace }}
           weight: 1
 {{- end }}

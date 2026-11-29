@@ -126,4 +126,5 @@ externalRoutes:
     pathPrefix: /
     filters: []
     backendHostname: garage
-    backendPort: 38003
+    backendPort: 38012
+    backendNamespace: icecream-internal

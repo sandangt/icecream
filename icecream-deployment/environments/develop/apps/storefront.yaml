@@ -27,15 +27,6 @@ extraEnv:
   - name: STORAGE_URL
     value: 'https://icecream-media.sanlab.zone'
 
-route:
-  enabled: true
-  hostname: icecream.sanlab.zone
-  gatewayName: apisix-public
-  gatewayNamespace: icecream-public
-  sectionName: http
-  pathPrefix: /
-  filters: []
-
 service:
   type: ClusterIP
   targetPort: 3000
