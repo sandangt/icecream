@@ -139,9 +139,9 @@ internalRoute:
       pathPrefix: /echo
 
 externalRoutes:
-  media:
+  storage:
     enabled: true
-    hostname: icecream-media.sanlab.zone
+    hostname: icecream-storage.sanlab.zone
     gatewayName: apisix-public
     gatewayNamespace: icecream-public
     sectionName: http

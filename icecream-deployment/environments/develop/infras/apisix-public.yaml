@@ -101,17 +101,23 @@ networkPolicy:
   enabled: false
 
 externalRoutes:
-  media:
+  storage:
     enabled: true
-    hostname: icecream-media.sanlab.zone
+    hostname: icecream-storage.sanlab.zone
     gatewayName: apisix-public
     gatewayNamespace: icecream-public
     sectionName: http
-    pathPrefix: /
-    filters: []
-    backendHostname: garage
-    backendPort: 38004
-    backendNamespace: ''
+    pathPrefix: /images
+    filters:
+      - type: URLRewrite
+        urlRewrite:
+          hostname: apisix-internal-gateway.icecream-internal.svc.cluster.local
+          path:
+            type: ReplacePrefixMatch
+            replacePrefixMatch: /storage/images
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80
   identity:
     enabled: true
     hostname: icecream-auth.sanlab.zone

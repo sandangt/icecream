@@ -23,9 +23,12 @@ spec:
       filters:
         - type: URLRewrite
           urlRewrite:
+            {{- with .rewriteHostname}}
+            hostname: {{ . | quote }}
+            {{- end }}
             path:
               type: ReplacePrefixMatch
-              replacePrefixMatch: /
+              replacePrefixMatch: {{ .rewritePath | default "/" | quote }}
       backendRefs:
         - kind: Service
           name: {{ .name }}

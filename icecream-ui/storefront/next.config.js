@@ -17,7 +17,7 @@ const nextConfig = {
         pathname: '/**',
       }, {
         protocol: 'https',
-        hostname: 'icecream-media.sanlab.zone',
+        hostname: 'icecream-storage.sanlab.zone',
         pathname: '/**',
       }
     ],
