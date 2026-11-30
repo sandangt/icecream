@@ -59,10 +59,14 @@ vars:
     - name: debezium
       path: './debezium'
       version: 2.7.3.Final
+    - name: stripe
+      path: './stripe'
+      version: 1.0.0
 
 tasks:
   build:
     cmds:
+      - cmd: git submodule update --init
       - for: {var: IMAGE_LIST}
         task: build-item
         vars:

@@ -138,18 +138,17 @@ internalRoute:
       port: 32002
       pathPrefix: /echo
 
-externalRoutes:
   storage:
     enabled: true
     hostname: icecream-storage.sanlab.zone
     gatewayName: apisix-public
     gatewayNamespace: icecream-public
     sectionName: http
-    pathPrefix: /
+    pathPrefix: /images
     filters: []
-    backendHostname: garage
-    backendPort: 38004
-    backendNamespace: ''
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80
   identity:
     enabled: true
     hostname: icecream-auth.sanlab.zone
@@ -178,5 +177,16 @@ externalRoutes:
     sectionName: http
     pathPrefix: /
     filters: []
-    backendHostname: icecream-identity
-    backendPort: 32000
+    backendHostname: icecream-storefront
+    backendPort: 34000
+  api:
+    enabled: true
+    hostname: icecream-api.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters: []
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80

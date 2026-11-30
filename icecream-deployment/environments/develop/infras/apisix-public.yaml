@@ -157,3 +157,20 @@ externalRoutes:
     filters: []
     backendHostname: icecream-storefront
     backendPort: 34000
+  api:
+    enabled: true
+    hostname: icecream-api.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters:
+      - type: URLRewrite
+        urlRewrite:
+          hostname: apisix-internal-gateway.icecream-internal.svc.cluster.local
+          path:
+            type: ReplacePrefixMatch
+            replacePrefixMatch: /
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80

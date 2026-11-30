@@ -58,8 +58,8 @@ const AppProvider: FC<AppProviderProps> = async ({ children }) => (
 
 const EnvHeaderScript = () => {
   const env: ClientEnvConf = {
-    CONSUL_URL: process.env.CONSUL_URL || '',
-    ECHO_URL: process.env.ECHO_URL || '',
+    CONSUL_URL: process.env.CLIENT_CONSUL_URL || '',
+    ECHO_URL: process.env.CLIENT_ECHO_URL || '',
     STORAGE_URL: process.env.STORAGE_URL || '',
   }
   return (
