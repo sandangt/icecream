@@ -101,7 +101,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${IDENTITY_ISSUER}
+          issuer-uri: ${PUBLIC_IDENTITY_ISSUER}
           jwk-set-uri: ${IDENTITY_ISSUER}/protocol/openid-connect/certs
 
 management:
