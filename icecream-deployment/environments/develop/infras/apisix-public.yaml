@@ -174,3 +174,22 @@ externalRoutes:
     backendHostname: apisix-internal-gateway
     backendNamespace: icecream-internal
     backendPort: 80
+  payment:
+    enabled: true
+    hostname: icecream-payment.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters:
+      - type: RequestHeaderModifier
+        requestHeaderModifier:
+          set:
+            - name: X-Forwarded-Proto
+              value: https
+            - name: X-Forwarded-Host
+              value: icecream-payment.sanlab.zone
+            - name: X-Forwarded-Port
+              value: '443'
+    backendHostname: icecream-payment
+    backendPort: 38011

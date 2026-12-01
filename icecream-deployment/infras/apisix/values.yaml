@@ -190,3 +190,14 @@ internalRoute:
     backendHostname: apisix-internal-gateway
     backendNamespace: icecream-internal
     backendPort: 80
+  payment:
+    enable: true
+    hostname: icecream-payment.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters: []
+    backendHostname: icecream-payment
+    backendPort: 38011
+

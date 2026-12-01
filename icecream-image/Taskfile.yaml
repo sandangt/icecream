@@ -59,8 +59,8 @@ vars:
     - name: debezium
       path: './debezium'
       version: 2.7.3.Final
-    - name: stripe
-      path: './stripe'
+    - name: icecream-payment
+      path: './icecream-payment'
       version: 1.0.0
 
 tasks:
