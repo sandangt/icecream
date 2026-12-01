@@ -2,7 +2,7 @@ nameOverride: echo
 fullnameOverride: icecream-echo
 image:
   repository: ghcr.io/sandangt/icecream-echo-app
-  tag: sha-3efa71d
+  tag: sha-a4e423d
 
 config:
   existingConfigMap: icecream-configmaps

@@ -69,8 +69,8 @@ vars:
       value: '{{.IDENTITY_BACKOFFICE_CLIENT_SECRET}}'
     - name: KEYCLOAK_DB_PASSWORD
       value: '{{.KEYCLOAK_DB_PASSWORD}}'
-    - name: KEYCLOAK_ADMIN_PASSWORD
-      value: '{{.KEYCLOAK_ADMIN_PASSWORD}}'
+    - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+      value: '{{.KC_BOOTSTRAP_ADMIN_PASSWORD}}'
     - name: CONSUL_API_KEY_0
       value: '{{.CONSUL_API_KEY_0}}'
     - name: CONSUL_API_KEY_1
@@ -96,8 +96,8 @@ vars:
       value: '{{.IDENTITY_BACKOFFICE_CLIENT_SECRET}}'
     - name: KEYCLOAK_DB_PASSWORD
       value: '{{.KEYCLOAK_DB_PASSWORD}}'
-    - name: KEYCLOAK_ADMIN_PASSWORD
-      value: '{{.KEYCLOAK_ADMIN_PASSWORD}}'
+    - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+      value: '{{.KC_BOOTSTRAP_ADMIN_PASSWORD}}'
     - name: APISIX_ADMIN_PASSWORD
       value: '{{.APISIX_ADMIN_PASSWORD}}'
     - name: APISIX_VIEWER_PASSWORD
@@ -215,8 +215,8 @@ vars:
       value: '{{.IDENTITY_ISSUER}}'
     - name: PUBLIC_IDENTITY_ISSUER
       value: '{{.PUBLIC_IDENTITY_ISSUER}}'
-    - name: KEYCLOAK_ADMIN
-      value: '{{.KEYCLOAK_ADMIN}}'
+    - name: KC_BOOTSTRAP_ADMIN_USERNAME
+      value: '{{.KC_BOOTSTRAP_ADMIN_USERNAME}}'
     - name: KEYCLOAK_DB_USER
       value: '{{.KEYCLOAK_DB_USER}}'
     - name: KEYCLOAK_DB_URL
@@ -280,8 +280,8 @@ vars:
     - name: ICECREAM_VOLUME
       value: ''
   PUBLIC_PARAMETER_LIST:
-    - name: KEYCLOAK_ADMIN
-      value: '{{.KEYCLOAK_ADMIN}}'
+    - name: KC_BOOTSTRAP_ADMIN_USERNAME
+      value: '{{.KC_BOOTSTRAP_ADMIN_USERNAME}}'
     - name: KEYCLOAK_DB_USER
       value: '{{.KEYCLOAK_DB_USER}}'
     - name: KEYCLOAK_DB_URL

@@ -2,7 +2,7 @@ nameOverride: codex
 fullnameOverride: icecream-codex
 image:
   repository: ghcr.io/sandangt/icecream-codex-app
-  tag: sha-e544a1a
+  tag: sha-c1dbce2
 
 config:
   existingConfigMap: icecream-configmaps

@@ -2,8 +2,8 @@ nameOverride: storefront
 fullnameOverride: icecream-storefront
 
 image:
-  repository: code.sanlab.zone/sandang/icecream-storefront
-  tag: 0.1.0
+  repository: ghcr.io/sandangt/icecream-storefront-app
+  tag: sha-a4e423d 
 
 auth:
   existingSecret: icecream-credentials
