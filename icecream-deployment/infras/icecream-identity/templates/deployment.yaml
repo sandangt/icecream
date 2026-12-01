@@ -33,10 +33,10 @@ spec:
                 name: {{ required "auth.existingSecret is required" .Values.auth.existingSecret }}
           env:
             - name: KC_DB_URL
-                valueFrom:
-                  configMapKeyRef:
-                    name: {{ include "icecream-identity.configMapName" . }}
-                    key: KEYCLOAK_DB_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "icecream-identity.configMapName" . }}
+                  key: KEYCLOAK_DB_URL
             - name: KC_DB_USERNAME
               valueFrom:
                 configMapKeyRef:

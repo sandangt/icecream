@@ -2,7 +2,7 @@ nameOverride: consul
 fullnameOverride: icecream-consul
 image:
   repository: ghcr.io/sandangt/icecream-consul-app
-  tag: sha-fc6bdf3
+  tag: sha-a4e423d
 
 config:
   existingConfigMap: icecream-configmaps

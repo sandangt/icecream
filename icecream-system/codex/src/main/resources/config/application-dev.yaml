@@ -181,8 +181,8 @@ app:
   identity:
     url: ${IDENTITY_URL}
     admin:
-      username: ${KEYCLOAK_ADMIN}
-      password: ${KEYCLOAK_ADMIN_PASSWORD}
+      username: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      password: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
     realm: ${IDENTITY_REALM}
     client:
       storefront: ${IDENTITY_STOREFRONT_CLIENT_ID}
