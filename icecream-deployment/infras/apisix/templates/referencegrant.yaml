@@ -1,0 +1,16 @@
+{{- if eq .Values.profile "public" }}
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-public-to-internal-apisix
+  namespace: icecream-internal
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: icecream-public
+  to:
+    - group: ""
+      kind: Service
+      name: apisix-internal-gateway
+{{- end }}

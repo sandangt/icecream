@@ -116,14 +116,7 @@ internalRoute:
     - name: icecream-echo
       port: 32002
       pathPrefix: /echo
-
-externalRoutes:
-  media:
-    hostname: icecream-media.sanlab.zone
-    gatewayName: apisix-public
-    gatewayNamespace: icecream-public
-    sectionName: http
-    pathPrefix: /
-    filters: []
-    backendHostname: garage
-    backendPort: 38003
+    - name: garage
+      port: 38012
+      pathPrefix: /storage/images
+      rewriteHostname: images.web.garage.lan

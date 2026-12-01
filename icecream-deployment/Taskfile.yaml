@@ -21,6 +21,7 @@ vars:
     - apisix-internal
   PUBLIC_INFRA_LIST:
     - icecream-identity
+    - icecream-payment
     - apisix-public
   INTERNAL_APP_LIST:
     - codex
@@ -76,6 +77,8 @@ vars:
       value: '{{.CONSUL_API_KEY_1}}'
     - name: PAYMENT_WEBHOOK_SECRET
       value: '{{.PAYMENT_WEBHOOK_SECRET}}'
+    - name: PAYMENT_DATABASE_URL
+      value: '{{.PAYMENT_DATABASE_URL}}'
     - name: APISIX_ADMIN_PASSWORD
       value: '{{.APISIX_ADMIN_PASSWORD}}'
     - name: APISIX_VIEWER_PASSWORD
@@ -99,6 +102,12 @@ vars:
       value: '{{.APISIX_ADMIN_PASSWORD}}'
     - name: APISIX_VIEWER_PASSWORD
       value: '{{.APISIX_ADMIN_PASSWORD}}'
+    - name: CONSUL_API_KEY_0
+      value: '{{.CONSUL_API_KEY_0}}'
+    - name: PAYMENT_WEBHOOK_SECRET
+      value: '{{.PAYMENT_WEBHOOK_SECRET}}'
+    - name: PAYMENT_DATABASE_URL
+      value: '{{.PAYMENT_DATABASE_URL}}'
   INTERNAL_PARAMETER_LIST:
     - name: REGION
       value: '{{.REGION}}'
@@ -126,8 +135,10 @@ vars:
       value: '{{.POSTGRESQL_MEMOIR_DB}}'
     - name: POSTGRESQL_IDENTITY_DB
       value: '{{.POSTGRESQL_IDENTITY_DB}}'
+    - name: POSTGRESQL_PAYMENT_DB
+      value: '{{.POSTGRESQL_PAYMENT_DB}}'
     - name: POSTGRES_MULTIPLE_DATABASES
-      value: '{{.POSTGRESQL_CONSUL_DB}},{{.POSTGRESQL_MEMOIR_DB}},{{.POSTGRESQL_IDENTITY_DB}}'
+      value: '{{.POSTGRESQL_CONSUL_DB}},{{.POSTGRESQL_MEMOIR_DB}},{{.POSTGRESQL_IDENTITY_DB}},{{.POSTGRESQL_PAYMENT_DB}}'
     - name: MONGODB_USER
       value: '{{.MONGODB_USER}}'
     - name: MONGODB_HOST
@@ -202,6 +213,8 @@ vars:
       value: '{{.IDENTITY_URL}}'
     - name: IDENTITY_ISSUER
       value: '{{.IDENTITY_ISSUER}}'
+    - name: PUBLIC_IDENTITY_ISSUER
+      value: '{{.PUBLIC_IDENTITY_ISSUER}}'
     - name: KEYCLOAK_ADMIN
       value: '{{.KEYCLOAK_ADMIN}}'
     - name: KEYCLOAK_DB_USER
@@ -277,6 +290,12 @@ vars:
       value: '{{.POSTGRESQL_IDENTITY_DB}}'
     - name: IDENTITY_REALM
       value: '{{.IDENTITY_REALM}}'
+    - name: PAYMENT_HOST
+      value: '{{.PAYMENT_HOST}}'
+    - name: PAYMENT_PORT
+      value: '{{.PAYMENT_PORT}}'
+    - name: PUBLIC_PAYMENT_URL
+      value: '{{.PUBLIC_PAYMENT_URL}}'
   
   PROFILE: '{{.PROFILE | default "develop"}}'
 

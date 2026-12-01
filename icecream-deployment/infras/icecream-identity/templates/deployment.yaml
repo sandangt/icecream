@@ -31,15 +31,12 @@ spec:
                 name: {{ required "config.existingConfigMap is required" .Values.config.existingConfigMap }}
             - secretRef:
                 name: {{ required "auth.existingSecret is required" .Values.auth.existingSecret }}
-          {{- with .Values.extraEnv }}
           env:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
             - name: KC_DB_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ include "icecream-identity.configMapName" . }}
-                  key: KEYCLOAK_DB_URL
+                valueFrom:
+                  configMapKeyRef:
+                    name: {{ include "icecream-identity.configMapName" . }}
+                    key: KEYCLOAK_DB_URL
             - name: KC_DB_USERNAME
               valueFrom:
                 configMapKeyRef:
@@ -50,6 +47,9 @@ spec:
                 secretKeyRef:
                   name: {{ include "icecream-identity.secretName" . }}
                   key: KEYCLOAK_DB_PASSWORD
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           ports:
             - name: http
               containerPort: 8080

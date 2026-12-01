@@ -104,12 +104,3 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 topologySpreadConstraints: []
-
-route:
-  enabled: true
-  hostname: icecream.sanlab.zone
-  gatewayName: apisix-public
-  gatewayNamespace: icecream
-  sectionName: https
-  pathPrefix: /
-  filters: []

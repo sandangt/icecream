@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.2.5 AS builder
+FROM quay.io/keycloak/keycloak:26.8 AS builder
 
 ENV KC_HEALTH_ENABLED=true
 ENV KC_METRICS_ENABLED=true
@@ -8,7 +8,7 @@ WORKDIR /opt/keycloak
 COPY ./themes /opt/keycloak/themes/
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM quay.io/keycloak/keycloak:26.2.5
+FROM quay.io/keycloak/keycloak:26.8
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
 COPY ./data/import/realm-export-dev.json /opt/keycloak/data/import/realm-export.json

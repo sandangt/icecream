@@ -25,16 +25,11 @@ extraEnv:
   - name: ECHO_URL
     value: 'http://apisix-internal-gateway.icecream-internal.svc.cluster.local/echo'
   - name: STORAGE_URL
-    value: 'https://icecream-media.sanlab.zone'
-
-route:
-  enabled: true
-  hostname: icecream.sanlab.zone
-  gatewayName: apisix-public
-  gatewayNamespace: icecream-public
-  sectionName: http
-  pathPrefix: /
-  filters: []
+    value: 'https://icecream-storage.sanlab.zone'
+  - name: CLIENT_CONSUL_URL
+    value: 'https://icecream-api.sanlab.zone/consul'
+  - name: CLIENT_ECHO_URL
+    value: 'https://icecream-api.sanlab.zone/echo'
 
 service:
   type: ClusterIP

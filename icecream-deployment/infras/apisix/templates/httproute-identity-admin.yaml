@@ -1,0 +1,30 @@
+{{- if and (eq .Values.profile "public") .Values.externalRoutes.identityAdmin.enabled }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Chart.Name }}-identity-admin
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "a6g.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: {{ .Values.externalRoutes.identityAdmin.gatewayName }}
+      namespace: {{ .Values.externalRoutes.identityAdmin.gatewayNamespace }}
+      sectionName: {{ .Values.externalRoutes.identityAdmin.sectionName }}
+  hostnames:
+    - {{ .Values.externalRoutes.identityAdmin.hostname | quote }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ .Values.externalRoutes.identityAdmin.pathPrefix | quote }}
+      {{- with .Values.externalRoutes.identityAdmin.filters }}
+      filters: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      backendRefs:
+        - kind: Service
+          name: {{ .Values.externalRoutes.identityAdmin.backendHostname }}
+          port: {{ .Values.externalRoutes.identityAdmin.backendPort }}
+          weight: 1
+{{- end }}

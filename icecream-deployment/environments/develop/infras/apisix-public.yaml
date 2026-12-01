@@ -43,6 +43,12 @@ dataplane:
         ipList:
           - 127.0.0.0/8
           - 10.244.0.0/16
+    nginx:
+      configurationSnippet:
+        httpStart: |
+          proxy_buffer_size 16k;
+          proxy_buffers 8 16k;
+          proxy_busy_buffers_size 32k;
   podDisruptionBudget:
     enabled: false
   resources:
@@ -93,3 +99,97 @@ controller:
 
 networkPolicy:
   enabled: false
+
+externalRoutes:
+  storage:
+    enabled: true
+    hostname: icecream-storage.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /images
+    filters:
+      - type: URLRewrite
+        urlRewrite:
+          hostname: apisix-internal-gateway.icecream-internal.svc.cluster.local
+          path:
+            type: ReplacePrefixMatch
+            replacePrefixMatch: /storage/images
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80
+  identity:
+    enabled: true
+    hostname: icecream-auth.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters:
+      - type: RequestHeaderModifier
+        requestHeaderModifier:
+          set:
+            - name: X-Forwarded-Proto
+              value: https
+            - name: X-Forwarded-Host
+              value: icecream-auth.sanlab.zone
+            - name: X-Forwarded-Port
+              value: '443'
+    backendHostname: icecream-identity
+    backendPort: 32000
+  identityAdmin:
+    enabled: true
+    hostname: icecream-auth-admin.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters: []
+    backendHostname: icecream-identity
+    backendPort: 32000
+  storefront:
+    enabled: true
+    hostname: icecream.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters: []
+    backendHostname: icecream-storefront
+    backendPort: 34000
+  api:
+    enabled: true
+    hostname: icecream-api.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters:
+      - type: URLRewrite
+        urlRewrite:
+          hostname: apisix-internal-gateway.icecream-internal.svc.cluster.local
+          path:
+            type: ReplacePrefixMatch
+            replacePrefixMatch: /
+    backendHostname: apisix-internal-gateway
+    backendNamespace: icecream-internal
+    backendPort: 80
+  payment:
+    enabled: true
+    hostname: icecream-payment.sanlab.zone
+    gatewayName: apisix-public
+    gatewayNamespace: icecream-public
+    sectionName: http
+    pathPrefix: /
+    filters:
+      - type: RequestHeaderModifier
+        requestHeaderModifier:
+          set:
+            - name: X-Forwarded-Proto
+              value: https
+            - name: X-Forwarded-Host
+              value: icecream-payment.sanlab.zone
+            - name: X-Forwarded-Port
+              value: '443'
+    backendHostname: icecream-payment
+    backendPort: 38011

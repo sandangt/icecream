@@ -1,0 +1,31 @@
+{{- if and (eq .Values.profile "public") .Values.externalRoutes.api.enabled }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Chart.Name }}-api
+  namespace: {{ .Values.externalRoutes.api.gatewayNamespace }}
+  labels: {{- include "a6g.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: {{ .Values.externalRoutes.api.gatewayName }}
+      namespace: {{ .Values.externalRoutes.api.gatewayNamespace }}
+      sectionName: {{ .Values.externalRoutes.api.sectionName }}
+  hostnames:
+    - {{ .Values.externalRoutes.api.hostname | quote }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ .Values.externalRoutes.api.pathPrefix | quote }}
+      {{- with .Values.externalRoutes.api.filters }}
+      filters: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      backendRefs:
+        - kind: Service
+          name: {{ .Values.externalRoutes.api.backendHostname }}
+          port: {{ .Values.externalRoutes.api.backendPort }}
+          namespace: {{ .Values.externalRoutes.api.backendNamespace }}
+          weight: 1
+{{- end }}
