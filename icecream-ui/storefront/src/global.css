@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 36 100% 97%; /* #FAF9F6 Light Off-White */
+    --background: 36 100% 97%; /* #FFF9F0 Warm Cream Off-White */
     --foreground: 224 71.4% 4.1%; /* Dark text for contrast on light background */
 
     --card: 36 100% 97%; /* Same as background or slightly lighter/whiter */
@@ -17,7 +17,7 @@ body {
     --popover: 36 100% 97%; /* Aligned with app background */
     --popover-foreground: 224 71.4% 4.1%;
 
-    --primary: 26 100% 66%; /* #FF7F50 Vibrant Orange */
+    --primary: 26 100% 66%; /* #FF9D52 Vibrant Orange */
     --primary-foreground: 26 80% 12%; /* Darker orange/brown for text on primary */
 
     --secondary: 36 60% 92%; /* Lighter shade of background or a soft grey */
@@ -26,11 +26,14 @@ body {
     --muted: 36 40% 90%; /* Muted grey, derived from background */
     --muted-foreground: 224 71.4% 35%; /* Softer dark text for muted */
 
-    --accent: 0 82% 75%; /* #F08080 Soft Coral */
+    --accent: 0 82% 75%; /* #F48B8B Soft Coral */
     --accent-foreground: 0 70% 15%; /* Darker coral/red for text on accent */
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+
+    --success: 142 76% 36%; /* #16A34A Green */
+    --success-foreground: 0 0% 98%;
 
     --border: 36 30% 85%; /* Border color derived from background */
     --input: 36 30% 88%; /* Input background, slightly lighter than border */
@@ -72,6 +75,8 @@ body {
     --accent-foreground: 0 70% 15%; /* Dark text on coral */
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
+    --success: 142 69% 58%; /* #4ADE80 Light Green */
+    --success-foreground: 144 61% 10%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 26 100% 70%; /* Slightly lighter orange for dark mode ring */
