@@ -34,9 +34,6 @@ The demo runs on a self-hosted Kubernetes cluster (Talos Linux, five nodes) in m
 - [Repository layout](#repository-layout)
 - [Running locally](#running-locally)
 - [Deploying to Kubernetes](#deploying-to-kubernetes)
-- [CI](#ci)
-- [Not done yet](#not-done-yet)
-- [License](#license)
 
 ## Tech stack
 
@@ -187,13 +184,13 @@ icecream/
 ```bash
 git clone --recurse-submodules https://github.com/sandangt/icecream.git
 cd icecream
-cp .env.template .env            # then fill in passwords and secrets
+cp .env.template .env
 ```
 
 **1. Start the infrastructure** (PostgreSQL, MongoDB, Redis, RabbitMQ, Kafka, Debezium, Elasticsearch, Garage, Keycloak, the payment mock, Mailpit and the observability stack):
 
 ```bash
-docker compose --env-file .env -f icecream-system/dev-composes/compose.yml up -d
+docker compose --env-file .env -f icecream-system/dev-composes/compose.yml up
 ```
 
 **2. Start the services.** The services read their settings from environment variables, so load `.env` into the shell first. Start `codex` first, because the others import their configuration from it:
@@ -211,7 +208,7 @@ mvn -pl consul -am spring-boot:run -Dspring-boot.run.profiles=dev
 ```bash
 cd icecream-ui/storefront
 pnpm install
-pnpm dev                          # listens on STOREFRONT_PORT (34000 by default)
+pnpm dev
 ```
 
 | Default port | What                    |
@@ -233,28 +230,15 @@ The tools (`kubectl`, `helm`, `task`, `talosctl`, `k9s`) are pinned in `devbox.j
 
 ```bash
 devbox shell
-cp .env.template .env             # fill in values for the target cluster
+cp .env.template .env
 task deployment-a-z
 ```
 
 `deployment-a-z` recreates both namespaces, creates the `icecream-credentials` Secret and `icecream-configmaps` ConfigMap in each from `.env`, pulls chart dependencies, installs the infrastructure, then installs the apps. Values for each environment live under `icecream-deployment/environments/`. Other useful tasks:
 
 ```bash
-task --list                       # every available task
-task getall                       # list resources in both namespaces
+task --list
+task getall
 ```
 
 The public gateway is a `LoadBalancer` service. On bare metal, MetalLB gives it an address, and a reverse proxy in front of the cluster (HAProxy on pfSense in my lab) ends TLS and forwards each public hostname to it.
-
-## CI
-
-Each service has a GitHub Actions workflow in [`.github/workflows`](.github/workflows), started by hand for `DEV`, `STAG` or `PROD`. It calls a shared template (`build-spring-boot-app.yaml` or `build-nextjs-app.yaml`) that builds the module and pushes the image to GitHub Container Registry, tagged with the commit SHA, branch and version.
-
-## Not done yet
-
-- **`horus`, the backoffice.** It is planned as an internal admin app for staff. Its Keycloak client exists; the code is an early sketch.
-- **Staging and production.** The charts and workflows accept them, but only the `develop` values are written.
-
-## License
-
-[MIT](LICENSE)
