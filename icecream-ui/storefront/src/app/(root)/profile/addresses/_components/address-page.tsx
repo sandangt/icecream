@@ -177,7 +177,7 @@ const AddressCard: FC<AddressCardProps> = ({
             {address.addressLine1} {address.addressLine2}
           </CardTitle>
           {isPrimary && (
-            <Badge variant="default" className="bg-green-600 hover:bg-green-700">
+            <Badge variant="default" className="bg-success text-success-foreground hover:bg-success/90">
               <CheckCircle className="mr-1.5 h-4 w-4" /> Primary
             </Badge>
           )}

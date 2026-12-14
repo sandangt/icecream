@@ -2,3 +2,4 @@
 .local-volumes/
 .devbox/
 devbox.lock
+node_modules/

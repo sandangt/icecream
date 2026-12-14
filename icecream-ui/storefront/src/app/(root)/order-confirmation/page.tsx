@@ -13,7 +13,7 @@ export default function OrderConfirmationPage() {
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
       <Card className="w-full max-w-md p-8 shadow-xl">
         <CardHeader className="items-center">
-          <CheckCircle className="h-20 w-20 text-green-500 mb-6" />
+          <CheckCircle className="h-20 w-20 text-success mb-6" />
           <CardTitle className="text-3xl font-headline font-bold text-primary">
             Thank You For Your Order!
           </CardTitle>

@@ -42,7 +42,9 @@ services:
         retries: 50
 
   identity:
-    image: quay.io/keycloak/keycloak:26.2.5
+    build:
+      context: ../identity
+    image: icecream-identity:local
     hostname: identity
     container_name: icecream-identity
     command: ['start-dev', '--import-realm']
@@ -61,7 +63,6 @@ services:
         condition: service_healthy
     volumes:
       - ../identity/data/import/realm-export-local.json:/opt/keycloak/data/import/realm-export.json
-      - ../identity/themes:/opt/keycloak/themes
     networks:
       - icecream-network
 
@@ -206,7 +207,7 @@ services:
     container_name: icecream-zookeeper
     hostname: zookeeper
     ports:
-      - "${ZOOKEEPER_CLIENT_PORT}:2181"
+      - "${ZOOKEEPER_PORT}:2181"
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
