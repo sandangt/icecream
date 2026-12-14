@@ -91,7 +91,7 @@ export const BaseLayout = (props: TemplateProps<KcContext, I18n>) => {
   const showMessage = displayMessage && message !== undefined && (message.type !== 'warning' || !isAppInitiatedAction)
 
   return (
-    <div className="ic-page-background flex min-h-screen flex-col items-center px-4 py-10 sm:py-16">
+    <div className="ic-page-background flex min-h-screen flex-col items-center justify-center px-4 py-10 sm:py-16">
       <header className="mb-8 flex items-center gap-3">
         <img src={iconUrl} alt="" aria-hidden="true" className="h-12 w-12" />
         <span className="font-headline text-3xl font-bold text-primary">{LOGO_NAME}</span>
