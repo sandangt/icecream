@@ -3,7 +3,7 @@ fullnameOverride: icecream-identity
 
 image:
   repository: code.sanlab.zone/sandang/icecream-identity
-  tag: '0.1.1'
+  tag: '1.0.0'
   pullPolicy: IfNotPresent
 
 config:
