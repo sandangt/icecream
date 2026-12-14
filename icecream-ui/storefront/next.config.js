@@ -9,7 +9,7 @@ const nextConfig = {
       {
         protocol: 'http',
         hostname: 'localhost',
-        port: '38004'
+        port: '38012'
       },{
         protocol: 'https',
         hostname: 'placehold.co',

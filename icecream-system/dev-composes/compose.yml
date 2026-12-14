@@ -106,6 +106,7 @@ services:
       PUBLIC_BUCKETS: "images"
     ports:
       - "${GARAGE_API_PORT}:3900"
+      - "${GARAGE_WEB_PORT}:3902"
     volumes:
       - ./garage/garage.toml:/etc/garage.toml:ro
       - ${GARAGE_VOLUME}:/var/lib/garage
@@ -299,17 +300,62 @@ services:
   payment:
     build: ./stripe
     container_name: icecream-payment
+    # Migrate the payment DB to alembic head, then start the app in the same container.
+    # A DB created by acquiremock v1 (tables via create_all, no alembic_version)
+    # matches revision 0001_initial, so it is stamped first instead of re-created.
+    # The gunicorn line mirrors stripe/Dockerfile CMD; keep them in sync.
+    command:
+      - sh
+      - -ec
+      - |
+        set +e
+        python - <<'PY'
+        import asyncio, os
+        import sqlalchemy as sa
+        from sqlalchemy.ext.asyncio import create_async_engine
+
+        async def main():
+            engine = create_async_engine(os.environ["DATABASE_URL"])
+            async with engine.connect() as conn:
+                tables = await conn.run_sync(lambda c: sa.inspect(c).get_table_names())
+            await engine.dispose()
+            return "payments" in tables and "alembic_version" not in tables
+
+        raise SystemExit(10 if asyncio.run(main()) else 0)
+        PY
+        rc=$$?
+        set -e
+        if [ "$$rc" = 10 ]; then
+          echo "Pre-alembic schema detected: stamping 0001_initial"
+          alembic stamp 0001_initial
+        elif [ "$$rc" != 0 ]; then
+          exit "$$rc"
+        fi
+        alembic upgrade head
+        exec gunicorn app.main:app --workers $${WORKERS:-2} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$${PORT:-8000}
     ports:
       - "${PAYMENT_PORT}:8000"
     environment:
       - DATABASE_URL=${PAYMENT_DATABASE_URL}
-      - WEBHOOK_SECRET='${PAYMENT_WEBHOOK_SECRET}'
+      - WEBHOOK_SECRET=${PAYMENT_WEBHOOK_SECRET}
+      - SESSION_SECRET=${PAYMENT_SESSION_SECRET}
+      - ADMIN_USERNAME=${PAYMENT_ADMIN_USERNAME}
+      - ADMIN_PASSWORD_HASH=${PAYMENT_ADMIN_PASSWORD_HASH}
       - BASE_URL=${PAYMENT_URL}
       - CURRENCY_CODE=${CURRENCY_CODE:-USD}
       - CURRENCY_SYMBOL=${CURRENCY_SYMBOL:-$}
       - API_KEY=${CONSUL_API_KEY_0}
+      - ENABLE_EMBEDDED_WORKER=true
+      - ALLOW_LOCAL_WEBHOOKS=true # dev only: lets webhooks reach backend on Docker/private IPs (SSRF guard)
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+      - SMTP_USE_TLS=false
+      - SMTP_FROM_EMAIL=caretaker@icecream.com
     depends_on:
-      - postgresql
+      postgresql:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
