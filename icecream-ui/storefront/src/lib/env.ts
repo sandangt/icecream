@@ -14,9 +14,7 @@ type EnvConf = ClientEnvConf & {
 }
 
 const getEnv = <K extends keyof EnvConf>(key: K): string => {
-  return typeof window === 'undefined' ?
-    process.env[key] as string :
-    (window as any).__ENV__[key]
+  return typeof window === 'undefined' ? (process.env[key] as string) : (window as any).__ENV__[key]
 }
 
 export const CONSUL_URL = getEnv('CONSUL_URL')

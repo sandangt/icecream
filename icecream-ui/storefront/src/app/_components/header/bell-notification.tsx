@@ -61,7 +61,7 @@ export const BellNotification = () => {
                       message.seen ? 'opacity-0' : 'opacity-100',
                     )}
                   />
-                  <div className="flex-grow">
+                  <div className="grow">
                     <p className="text-sm text-foreground whitespace-normal font-bold">
                       {message.title}
                     </p>

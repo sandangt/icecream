@@ -5,7 +5,7 @@ paths:
 
 # Stack
 
-Next.js 15 (App Router, `output: 'standalone'`), React 19, TypeScript (`strict`), Tailwind v3 + shadcn/ui (Radix), TanStack Query v5, Zustand v5 + Immer, NextAuth v5 (Keycloak provider), react-hook-form + zod v4, react-toastify, date-fns, qs, STOMP over SockJS. Package manager: `pnpm`. For look and feel, follow `develop-storefront-theme-and-style.md` and `docs/for-agent/theme.md`. This file covers structure and code only.
+Next.js 16 (App Router, Turbopack, `output: 'standalone'`), React 19, TypeScript 6 (`strict`), Tailwind v4 + shadcn/ui (Radix), TanStack Query v5, Zustand v5 + Immer, NextAuth v5 (Keycloak provider), react-hook-form + zod v4, react-toastify, date-fns, qs, STOMP over SockJS. Package manager: `pnpm`. Tooling: Vite+ (`vp`) for format, lint and check only (`vite.config.ts`); Next runs dev, build and start. For look and feel, follow `develop-storefront-theme-and-style.md` and `docs/for-agent/theme.md`. This file covers structure and code only.
 
 # Responsibilities
 
@@ -44,7 +44,7 @@ Items below called **main directories and files** and their responsibilities:
 
 ## Pages and layouts
 - `page.tsx`, `layout.tsx` and special files are Server Components by default and use a default export: `const Page = async (...) => ...` then `export default Page`. Use `FC<Props>` or `NextPage<Props>` for typed props.
-- `params` and `searchParams` are `Promise`s (Next 15): `const { slug } = await params`.
+- `params` and `searchParams` are `Promise`s: `const { slug } = await params`. Never read them synchronously (removed in Next 16).
 - Server work happens in the page: `auth()` from `@/repositories/identity`, repository calls, wrap results in a helper, then pass plain data as props.
 - Auth guard for protected pages (copy this shape):
   ```tsx
@@ -133,7 +133,7 @@ Items below called **main directories and files** and their responsibilities:
 - No barrel: `src/components/ui` (import per file: `@/components/ui/button`), `src/lib` root files (`@/lib/constants`, `@/lib/utils`, `@/lib/env`, `@/lib/rest-client`), `@/repositories/query-keys`.
 - Import from the barrel, not deep paths, unless inside the same folder.
 - Relative imports for fewer than three `..`, otherwise `@/` (e.g. `../_components` but `@/app/(root)/_components`).
-- Import order is enforced by Prettier (`@trivago/prettier-plugin-sort-imports`) and ESLint `import/order`: builtin, third-party, `@/`, relative, one blank line between groups, specifiers sorted. Run `pnpm format` instead of ordering by hand. Use inline `type` (`import { type FC, type ReactNode } from 'react'`) for type-only names.
+- Import order is enforced by the formatter (Oxfmt `sortImports` in `vite.config.ts`): builtin, third-party, `@/`, relative, one blank line between groups, specifiers sorted. `pnpm check` fails on unsorted imports. Run `pnpm format` instead of ordering by hand. Use inline `type` (`import { type FC, type ReactNode } from 'react'`) for type-only names.
 
 ## Files, naming and exports
 - Files and folders: kebab-case (`cart-dropdown.tsx`, `pagination-controls-wrapper.tsx`). Next special files keep their names (`page.tsx`, `layout.tsx`, `route.ts`, ...).
@@ -141,10 +141,10 @@ Items below called **main directories and files** and their responsibilities:
 - Components, types, classes: `PascalCase`. Functions, variables, hooks: `camelCase` (`useXxx`). Module constants, query-key factories and constant maps: `UPPER_SNAKE_CASE` (`ROUTES`, `API_PATHS`, `INIT_STATE`).
 
 ## TypeScript and style
-- `strict: true`. Avoid `any` (ESLint warns): use `unknown` and narrow, or the real type from `@/models`. No `@ts-ignore` / non-null `!` without a comment saying why.
+- `strict: true`. Avoid `any` (Oxlint warns): use `unknown` and narrow, or the real type from `@/models`. No `@ts-ignore` / non-null `!` without a comment saying why.
 - Entities in `src/models/core.ts` are `interface`s, with `XxxExtended extends Xxx` for enriched API shapes. Props, requests, responses, form fields and store state are `type`.
 - Arrow functions for components, hooks, repositories and new utils. Classes only for helpers and exceptions.
-- Prettier: 2 spaces, single quotes, no semicolons, trailing commas, `printWidth: 100`. Run `pnpm format` and `pnpm lint` before finishing.
+- Formatting (Oxfmt via `pnpm format`): 2 spaces, single quotes, no semicolons, trailing commas, `printWidth: 100`. `src/components/ui` is not formatted. Run `pnpm check` (format, lint with Oxlint incl. TanStack Query rules, type check) before finishing. Lint warnings are allowed; errors are not.
 - No `console.log` in committed code (use `console.error` in error paths only). Comment only when necessary.
 
 # Errors
@@ -156,4 +156,4 @@ Items below called **main directories and files** and their responsibilities:
 
 # Dependencies
 - Prefer existing utilities (`generateUrl`, `generateUrlPath`, `cn`, helpers, `api`) and installed libraries before adding one.
-- Stay compatible with the installed Next 15, React 19, Tailwind v3, NextAuth v5 beta, zod v4 and TanStack Query v5. Never upgrade them as a side effect of a feature. Add shadcn components through `components.json` settings.
+- Stay compatible with the installed Next 16, React 19, TypeScript 6, Tailwind v4, NextAuth v5 beta, zod v4 and TanStack Query v5. Never upgrade them as a side effect of a feature. Add shadcn components through `components.json` settings.

@@ -133,7 +133,7 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
               />
             </div>
 
-            <div className="flex gap-2 sm:flex-shrink-0">
+            <div className="flex gap-2 sm:shrink-0">
               <Button
                 variant={showAdvanced ? 'default' : 'outline'}
                 size="default"
@@ -155,7 +155,7 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsVisible(false)}
-                className="sm:flex-shrink-0"
+                className="sm:shrink-0"
                 title="Hide search and filters"
               >
                 <ChevronUp />
@@ -167,8 +167,8 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
           {showAdvanced && (
             <div className="border-t px-4 py-4 space-y-4 bg-muted/30">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="category-filter" className="text-sm font-medium">
+                <div className="grid gap-2">
+                  <Label htmlFor="category-filter" className="text-sm font-medium leading-6">
                     Category
                   </Label>
                   <Select value={category} onValueChange={handleCategoryChange}>
@@ -186,8 +186,8 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                   </Select>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="status-filter" className="text-sm font-medium">
+                <div className="grid gap-2">
+                  <Label htmlFor="status-filter" className="text-sm font-medium leading-6">
                     Status
                   </Label>
                   <Select value={status} onValueChange={handleStatusChange}>
@@ -205,8 +205,8 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                   </Select>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="min-price" className="text-sm font-medium">
+                <div className="grid gap-2">
+                  <Label htmlFor="min-price" className="text-sm font-medium leading-6">
                     Min Price
                   </Label>
                   <Input
@@ -221,8 +221,8 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="max-price" className="text-sm font-medium">
+                <div className="grid gap-2">
+                  <Label htmlFor="max-price" className="text-sm font-medium leading-6">
                     Max Price
                   </Label>
                   <Input

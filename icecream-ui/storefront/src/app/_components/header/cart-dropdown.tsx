@@ -57,7 +57,7 @@ export const CartDropdown = () => {
                         />
                       </div>
                     </Link>
-                    <div className="flex-grow flex flex-col gap-1">
+                    <div className="grow flex flex-col gap-1">
                       <div className="flex justify-between items-start">
                         <Link
                           href={`/products/${productService.slug}`}

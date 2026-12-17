@@ -84,7 +84,7 @@ export const ManageAddressPage: FC<Props> = ({ data }) => {
 
   return (
     <Card className="shadow-lg">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="text-2xl">Your Addresses</CardTitle>
           <CardDescription>Set your primary address for faster checkouts.</CardDescription>
@@ -171,14 +171,19 @@ const AddressCard: FC<AddressCardProps> = ({
   isPrimary,
 }) => {
   return (
-    <Card className={cn('transition-all', isPrimary ? 'border-primary shadow-lg' : 'border-border')}>
+    <Card
+      className={cn('transition-all', isPrimary ? 'border-primary shadow-lg' : 'border-border')}
+    >
       <CardHeader>
         <div className="flex justify-between items-start">
           <CardTitle className="text-lg">
             {address.addressLine1} {address.addressLine2}
           </CardTitle>
           {isPrimary && (
-            <Badge variant="default" className="bg-success text-success-foreground hover:bg-success/90">
+            <Badge
+              variant="default"
+              className="bg-success text-success-foreground hover:bg-success/90"
+            >
               <CheckCircle className="mr-1.5 h-4 w-4" /> Primary
             </Badge>
           )}

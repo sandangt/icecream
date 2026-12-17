@@ -17,7 +17,7 @@ export const PrimaryAddressSection: FC<Props> = ({ data }) => {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle>Primary Shipping Address</CardTitle>
           <CardDescription>This is your default address for checkouts.</CardDescription>

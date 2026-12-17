@@ -31,7 +31,7 @@ export const CartItem: FC<Props> = ({ item, quantity }) => {
           className="rounded-md object-cover aspect-square"
         />
       </Link>
-      <div className="flex-grow">
+      <div className="grow">
         <Link href={`/products/${productService.slug}`}>
           <h3 className="font-semibold text-lg hover:text-primary transition-colors">
             {productService.name}

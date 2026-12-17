@@ -1,8 +1,8 @@
 import { API_PATHS } from '@/lib/constants'
+import { CONSUL_URL } from '@/lib/env'
 import { api } from '@/lib/rest-client'
 import { generateUrl } from '@/lib/utils'
 import { CreateOrderRequest, CreateOrderResponse, Session } from '@/models'
-import { CONSUL_URL } from '@/lib/env'
 
 export const requestCreateOrder = async (
   session: Session,

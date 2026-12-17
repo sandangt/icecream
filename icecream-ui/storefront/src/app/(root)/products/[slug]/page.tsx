@@ -6,10 +6,7 @@ import { redirect } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/lib/constants'
 import { ProductHelper } from '@/lib/helpers'
-import {
-  requestFeedbackStatByProductId,
-  requestProductBySlug,
-} from '@/repositories/consul'
+import { requestFeedbackStatByProductId, requestProductBySlug } from '@/repositories/consul'
 
 import { DetailsProductCard, ExtraTabs } from './_components'
 
@@ -53,7 +50,7 @@ const Page: NextPage<Props> = async ({ params }) => {
 export default Page
 
 const BackToProductsBtn = () => (
-  <Button variant="outline" asChild className="mb-6">
+  <Button variant="outline" asChild className="mb-18">
     <Link href={ROUTES.PRODUCTS}>
       <ChevronLeft /> Back to Products
     </Link>

@@ -1,4 +1,5 @@
 import { API_PATHS } from '@/lib/constants'
+import { CONSUL_URL } from '@/lib/env'
 import { api } from '@/lib/rest-client'
 import { generateUrl } from '@/lib/utils'
 import {
@@ -9,7 +10,6 @@ import {
   Session,
 } from '@/models'
 import { FeedbackRequest } from '@/models'
-import { CONSUL_URL } from '@/lib/env'
 
 export const requestFeedbacksByProductId = async ({
   productId,

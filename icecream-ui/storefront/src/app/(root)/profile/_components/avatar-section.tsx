@@ -61,7 +61,7 @@ export const AvatarSection: FC<Props> = ({ data }) => {
   }
 
   return (
-    <div className="flex flex-col items-center space-y-4">
+    <div className="flex flex-col items-center gap-4 pt-4">
       <input
         type="file"
         ref={fileInputRef}

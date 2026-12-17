@@ -9,7 +9,7 @@ const Page = () => (
   <div className="flex flex-col items-center justify-center min-h-[70vh] text-center p-4">
     <Card className="w-full max-w-md shadow-xl">
       <CardHeader className="items-center">
-        <FileQuestion className="h-20 w-20 text-primary mb-6" />
+        <FileQuestion className="h-20 w-20 text-primary mb-7.5" />
         <CardTitle className="text-4xl font-headline font-bold text-primary">
           404 - Page Not Found
         </CardTitle>

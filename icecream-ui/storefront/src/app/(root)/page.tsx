@@ -32,7 +32,7 @@ const Page = async () => {
 export default Page
 
 const BannerSection = () => (
-  <section className="text-center py-16 bg-gradient-to-r from-primary/10 via-background to-accent/10 rounded-lg shadow-inner">
+  <section className="text-center py-16 bg-linear-to-r from-primary/10 via-background to-accent/10 rounded-lg shadow-inner">
     <h1 className="text-5xl font-headline font-bold mb-6 text-primary">{SITE_NAME}</h1>
     <p className="text-xl text-foreground/80 mb-8 max-w-2xl mx-auto">
       Elevate your lifestyle with our curated collection of modern and minimalist products.

@@ -16,7 +16,7 @@ export const GeneralError: FC<Props> = ({ error, reset }) => {
     <div className="flex flex-col items-center justify-center min-h-[70vh] text-center p-4">
       <Card className="w-full max-w-lg shadow-xl bg-destructive/10 border-destructive">
         <CardHeader className="items-center">
-          <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
+          <AlertTriangle className="h-16 w-16 text-destructive mb-5.5" />
           <CardTitle className="text-3xl font-headline text-destructive">
             Oops! Something Went Wrong
           </CardTitle>
