@@ -71,11 +71,7 @@ export const PaginationControlsBase: FC<Props> = ({
           onClick={() => handlePageClick(currentPage - 1)}
           aria-label="Previous page"
         >
-          {renderPrevLink ? (
-            renderPrevLink(<ChevronLeft className="h-4 w-4" />)
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
+          {renderPrevLink ? renderPrevLink(<ChevronLeft />) : <ChevronLeft />}
         </Button>
       )}
 
@@ -121,11 +117,7 @@ export const PaginationControlsBase: FC<Props> = ({
           onClick={() => handlePageClick(currentPage + 1)}
           aria-label="Next page"
         >
-          {renderNextLink ? (
-            renderNextLink(<ChevronRight className="h-4 w-4" />)
-          ) : (
-            <ChevronRight className="h-4 w-4" />
-          )}
+          {renderNextLink ? renderNextLink(<ChevronRight />) : <ChevronRight />}
         </Button>
       ) : null}
     </div>

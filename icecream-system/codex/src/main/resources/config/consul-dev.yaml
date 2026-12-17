@@ -49,6 +49,9 @@ spring:
         notifyPayment-out-0:
           binder: rabbit-binder
           destination: icecream.consul.payment.notify
+        notifyPaymentOtp-out-0:
+          binder: rabbit-binder
+          destination: icecream.consul.payment-otp.notify
         notifyCheckout-out-0:
           binder: rabbit-binder
           destination: icecream.consul.checkout.notify
@@ -82,8 +85,8 @@ app:
       ${CONSUL_API_KEY_0},${CONSUL_API_KEY_1}
   payment:
     url: ${PAYMENT_URL}
+    caretaker-email: ${PAYMENT_CARETAKER_EMAIL}
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET}
-      host: 'host.docker.internal'
   storefront:
     url: ${STOREFRONT_URL}

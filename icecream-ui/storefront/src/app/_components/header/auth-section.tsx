@@ -68,7 +68,7 @@ const UserProfileSection: FC<UserProfileSectionProps> = async ({ session }) => {
           <Avatar className="rounded-lg">
             <AvatarImage src={helper.avatarUrl} />
             <AvatarFallback>
-              <User className="h-5 w-5 sm:h-6 sm:w-6 text-foreground" />
+              <User className="text-foreground" />
             </AvatarFallback>
           </Avatar>
         </Button>

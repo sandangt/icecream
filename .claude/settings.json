@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.github/**)",
+      "Edit(./.github/**)",
+      "Read(./.vscode/**)",
+      "Edit(./.vscode/**)",
+      "Edit(./.claude/**)",
+      "Edit(./icecream-deployment/**)",
+      "Edit(./icecream-image/**)",
+      "Edit(./icecream-system/codex/**)",
+      "Edit(./icecream-system/consul/**)",
+      "Edit(./icecream-system/echo/**)",
+      "Edit(./icecream-system/chronos/**)",
+      "Edit(./icecream-system/memoir/**)",
+      "Edit(./icecream-system/conflux/**)"
+    ],
+    "ask": [
+      "Edit(./.agents/**)",
+      "Edit(./docs/**)"
+    ]
+  }
+}

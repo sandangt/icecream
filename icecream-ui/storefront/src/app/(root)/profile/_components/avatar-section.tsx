@@ -81,13 +81,13 @@ export const AvatarSection: FC<Props> = ({ data }) => {
             {getFallbackAvatar(customerHelper.firstName, customerHelper.lastName)}
           </AvatarFallback>
         </Avatar>
-        <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-          <Camera className="h-10 w-10 text-white" />
+        <div className="absolute inset-0 bg-foreground/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <Camera className="h-10 w-10 text-background" />
         </div>
       </div>
       <div className="flex space-x-3">
         <Button type="button" variant="outline" onClick={handleUpload} disabled={!selectedFile}>
-          <UploadCloud className="mr-2 h-4 w-4" /> Upload Image
+          <UploadCloud /> Upload Image
         </Button>
       </div>
     </div>

@@ -90,7 +90,8 @@ export const CheckoutForm: FC<Props> = ({ customer }) => {
       toast.success('Thank you for your purchase. Your order is being processed.')
       resetCart()
       if (paymentUrl) {
-        router.push(paymentUrl)
+        // router.push(paymentUrl)
+        window.open(paymentUrl, '_blank', 'noopener,noreferrer')
       }
     },
   })
@@ -254,11 +255,7 @@ export const CheckoutForm: FC<Props> = ({ customer }) => {
                 />
               </div>
 
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-              >
+              <Button type="submit" size="lg" className="w-full">
                 Place Order
               </Button>
             </form>

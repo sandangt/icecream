@@ -1,0 +1,25 @@
+{
+  "name": "icecream",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.346",
+    "@fission-ai/openspec": "^2.4.0"
+  }
+}

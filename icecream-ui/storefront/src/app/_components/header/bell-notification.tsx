@@ -28,7 +28,7 @@ export const BellNotification = () => {
     <DropdownMenu onOpenChange={handleNotificationMenuOpen}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
-          <Bell className="h-5 w-5 sm:h-6 sm:w-6 text-foreground" />
+          <Bell className="text-foreground" />
           {isUnnoticed() && getNewMessageNum() > 0 ? (
             <Badge
               variant="destructive"
@@ -56,8 +56,10 @@ export const BellNotification = () => {
                 {/* <Link href={notification.link || '#'} className="block p-3"> */}
                 <div className="flex items-start gap-3">
                   <div
-                    className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 transition-opacity duration-500"
-                    style={{ opacity: message.seen ? 0 : 1 }}
+                    className={cn(
+                      'w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 transition-opacity duration-500',
+                      message.seen ? 'opacity-0' : 'opacity-100',
+                    )}
                   />
                   <div className="flex-grow">
                     <p className="text-sm text-foreground whitespace-normal font-bold">

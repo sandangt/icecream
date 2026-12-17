@@ -37,9 +37,9 @@ const BannerSection = () => (
     <p className="text-xl text-foreground/80 mb-8 max-w-2xl mx-auto">
       Elevate your lifestyle with our curated collection of modern and minimalist products.
     </p>
-    <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+    <Button asChild size="lg">
       <Link href={ROUTES.PRODUCTS}>
-        Shop All Products <ArrowRight className="ml-2 h-5 w-5" />
+        Shop All Products <ArrowRight />
       </Link>
     </Button>
   </section>
@@ -56,7 +56,7 @@ const ProductListSection: FC<ProductListSectionProps> = ({ sectionTitle, data })
       <h2 className="text-3xl font-headline font-semibold text-foreground">{sectionTitle}</h2>
       <Button variant="link" asChild className="text-primary hover:text-primary/80">
         <Link href="/products?filter=new">
-          View All <ArrowRight className="ml-1 h-4 w-4" />
+          View All <ArrowRight />
         </Link>
       </Button>
     </div>

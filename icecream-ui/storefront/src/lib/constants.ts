@@ -8,7 +8,7 @@ export const ROUTES = {
   PROFILE: '/profile',
   PRODUCTS: '/products',
   PRODUCT_DETAILS: (slug: string) => `/products/${slug}`,
-  CART: '/carts',
+  CART: '/cart',
 
   //#region Error pages
   PRODUCT_NOT_FOUND: '/not-found/product',

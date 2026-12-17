@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ROUTES } from '@/lib/constants'
 
-export default function OrderConfirmationPage() {
-  // In a real app, you might fetch order details using an ID from query params
+const Page = () => {
   const mockOrderId = `ZNTH-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
 
   return (
@@ -30,13 +29,9 @@ export default function OrderConfirmationPage() {
             You will receive an email confirmation shortly with your order details and tracking
             information.
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-          >
+          <Button asChild size="lg" className="w-full">
             <Link href={ROUTES.PRODUCTS}>
-              <Package className="mr-2 h-5 w-5" /> Continue Shopping
+              <Package /> Continue Shopping
             </Link>
           </Button>
         </CardContent>
@@ -44,3 +39,5 @@ export default function OrderConfirmationPage() {
     </div>
   )
 }
+
+export default Page

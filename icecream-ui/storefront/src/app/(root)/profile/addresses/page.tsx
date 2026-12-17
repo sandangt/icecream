@@ -26,7 +26,7 @@ const Page = async () => {
     <div className="max-w-4xl mx-auto space-y-8">
       <Button variant="outline" asChild>
         <Link href="/profile">
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft />
           Back to Profile
         </Link>
       </Button>

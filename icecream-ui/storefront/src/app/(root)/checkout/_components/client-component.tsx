@@ -36,7 +36,7 @@ const EmptyCart = () => (
   <div className="text-center py-20">
     <h1 className="text-3xl font-headline font-semibold mb-4">Your Cart is Empty</h1>
     <p className="text-muted-foreground mb-8">Cannot proceed to checkout with an empty cart.</p>
-    <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+    <Button asChild size="lg">
       <Link href="/products">Start Shopping</Link>
     </Button>
   </div>

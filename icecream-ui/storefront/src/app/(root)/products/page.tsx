@@ -82,7 +82,7 @@ const Page: FC<Props> = async ({ searchParams }) => {
       ) : (
         <div className="text-center py-12">
           <p className="text-2xl text-muted-foreground font-semibold">No products found.</p>
-          <p className="text-md text-muted-foreground mt-2">
+          <p className="text-base text-muted-foreground mt-2">
             Try adjusting your search or filters.
           </p>
         </div>

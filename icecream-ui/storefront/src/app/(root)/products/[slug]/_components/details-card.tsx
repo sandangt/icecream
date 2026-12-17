@@ -30,6 +30,7 @@ export const DetailsProductCard: FC<Props> = ({ product, totalFeedbacks, average
               src={productHelper.avatarUrl}
               alt={name}
               fill
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover rounded-l-lg"
             />
           </div>

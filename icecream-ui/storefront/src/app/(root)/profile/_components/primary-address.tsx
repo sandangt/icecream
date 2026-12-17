@@ -24,7 +24,7 @@ export const PrimaryAddressSection: FC<Props> = ({ data }) => {
         </div>
         <Button asChild variant="outline">
           <Link href="/profile/addresses">
-            <PlusCircle className="mr-2 h-4 w-4" /> Manage Addresses
+            <PlusCircle /> Manage Addresses
           </Link>
         </Button>
       </CardHeader>

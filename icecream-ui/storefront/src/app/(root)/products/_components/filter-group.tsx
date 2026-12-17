@@ -105,7 +105,7 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
             size="default"
             title="Search & Filter Products"
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <SlidersHorizontal />
             Search Products
             {hasActiveFilters && (
               <span className="ml-1 px-2 py-0.5 text-xs bg-background text-foreground rounded-full">
@@ -140,13 +140,13 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="flex-1 sm:flex-initial gap-2"
               >
-                <Filter className="h-4 w-4" />
+                <Filter />
                 Filters
               </Button>
 
               {hasActiveFilters && (
                 <Button variant="ghost" size="default" onClick={clearFilters} className="gap-2">
-                  <X className="h-4 w-4" />
+                  <X />
                   Clear
                 </Button>
               )}
@@ -158,7 +158,7 @@ export const FilterGroup: FC<Props> = ({ path, categories }) => {
                 className="sm:flex-shrink-0"
                 title="Hide search and filters"
               >
-                <ChevronUp className="h-4 w-4" />
+                <ChevronUp />
               </Button>
             </div>
           </div>

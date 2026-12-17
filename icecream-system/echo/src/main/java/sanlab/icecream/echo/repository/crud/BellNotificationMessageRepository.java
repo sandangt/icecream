@@ -14,5 +14,6 @@ public interface BellNotificationMessageRepository extends MongoRepository<BellN
     List<BellNotificationMessage> findAllByUserId(UUID userId);
     @Query("{'seen': false, 'email': ?0}")
     List<BellNotificationMessage> findAllByUnSeenAndEmail(String email);
+    boolean existsByEmailIdAndEmailMessageId(String emailId, String emailMessageId);
 
 }

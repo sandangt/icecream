@@ -29,13 +29,8 @@ export const GeneralError: FC<Props> = ({ error, reset }) => {
           {error?.digest && (
             <p className="text-xs text-muted-foreground">Error Digest: {error.digest}</p>
           )}
-          <Button
-            onClick={() => reset()}
-            size="lg"
-            variant="destructive"
-            className="bg-destructive hover:bg-destructive/90 text-destructive-foreground"
-          >
-            <RotateCcw className="mr-2 h-5 w-5" /> Try Again
+          <Button onClick={() => reset()} size="lg" variant="destructive">
+            <RotateCcw /> Try Again
           </Button>
         </CardContent>
       </Card>

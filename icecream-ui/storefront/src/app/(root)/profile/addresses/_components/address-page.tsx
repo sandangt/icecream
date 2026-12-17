@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { CustomerHelper, SessionHelper } from '@/lib/helpers'
+import { cn } from '@/lib/utils'
 import { Address, CustomerExtended, Session } from '@/models'
 import {
   requestCreateCustomerAddress,
@@ -90,7 +91,7 @@ export const ManageAddressPage: FC<Props> = ({ data }) => {
         </div>
         {!isFormOpen && (
           <Button onClick={handleAddNew}>
-            <PlusCircle className="mr-2 h-5 w-5" /> Add New Address
+            <PlusCircle /> Add New Address
           </Button>
         )}
       </CardHeader>
@@ -170,7 +171,7 @@ const AddressCard: FC<AddressCardProps> = ({
   isPrimary,
 }) => {
   return (
-    <Card className={`transition-all ${isPrimary ? 'border-primary shadow-lg' : 'border-border'}`}>
+    <Card className={cn('transition-all', isPrimary ? 'border-primary shadow-lg' : 'border-border')}>
       <CardHeader>
         <div className="flex justify-between items-start">
           <CardTitle className="text-lg">
@@ -199,7 +200,7 @@ const AddressCard: FC<AddressCardProps> = ({
         </div>
         <div className="flex gap-2">
           <Button variant="ghost" size="sm" onClick={() => onEdit(address)}>
-            <Edit className="mr-2 h-4 w-4" /> Edit
+            <Edit /> Edit
           </Button>
           <Button
             variant="ghost"
@@ -207,7 +208,7 @@ const AddressCard: FC<AddressCardProps> = ({
             className="text-destructive hover:text-destructive"
             onClick={() => onDelete(address.id)}
           >
-            <Trash2 className="mr-2 h-4 w-4" /> Delete
+            <Trash2 /> Delete
           </Button>
         </div>
       </CardFooter>

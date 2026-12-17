@@ -56,7 +56,6 @@ public class OrderService {
     private final PaymentRepository paymentRepository;
     private final OrderNotificationQueueRepository orderNotiRepository;
     private final OrderMapper orderMapper;
-    private final String webhookHost;
     private final String storefrontUrl;
 
     public OrderService(
@@ -68,8 +67,7 @@ public class OrderService {
         PaymentRepository paymentRepository,
         OrderNotificationQueueRepository orderNotiRepository,
         OrderMapper orderMapper,
-        @Value("${app.storefront.url}") String storefrontUrl,
-        @Value("${app.payment.webhook.host}") String webhookHost
+        @Value("${app.storefront.url}") String storefrontUrl
     ) {
         this.productRepository = productRepository;
         this.customerRepository = customerRepository;
@@ -80,7 +78,6 @@ public class OrderService {
         this.orderNotiRepository = orderNotiRepository;
         this.orderMapper = orderMapper;
         this.storefrontUrl = storefrontUrl;
-        this.webhookHost = webhookHost;
     }
 
     @Transactional(readOnly = true)
@@ -202,7 +199,7 @@ public class OrderService {
 
     private String buildWebhookUrl() {
         String url = getBaseUrl() + "/webhook/payment";
-        return url.replace("localhost", webhookHost);
+        return url.replace("localhost", "host.docker.internal");
     }
 
     private static String getBaseUrl() {

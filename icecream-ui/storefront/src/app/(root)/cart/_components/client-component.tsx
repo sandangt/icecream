@@ -23,11 +23,7 @@ export const CartPage = () => {
         <p className="text-muted-foreground mb-8">
           Looks like you haven&apos;t added anything to your cart yet.
         </p>
-        <Button
-          asChild
-          size="lg"
-          className="bg-primary hover:bg-primary/90 text-primary-foreground"
-        >
+        <Button asChild size="lg">
           <Link href="/products">Start Shopping</Link>
         </Button>
       </div>
@@ -54,7 +50,7 @@ export const CartPage = () => {
             onClick={() => resetCart()}
             className="text-destructive hover:bg-destructive/10 hover:text-destructive border-destructive/50"
           >
-            <Trash2 className="mr-2 h-4 w-4" /> Clear Cart
+            <Trash2 /> Clear Cart
           </Button>
         </div>
 
@@ -78,13 +74,9 @@ export const CartPage = () => {
             </div>
           </CardContent>
           <CardFooter>
-            <Button
-              asChild
-              size="lg"
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
+            <Button asChild size="lg" className="w-full">
               <Link href="/checkout">
-                Proceed to Checkout <ArrowRight className="ml-2 h-5 w-5" />
+                Proceed to Checkout <ArrowRight />
               </Link>
             </Button>
           </CardFooter>

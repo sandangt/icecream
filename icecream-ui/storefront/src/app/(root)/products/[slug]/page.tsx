@@ -55,7 +55,7 @@ export default Page
 const BackToProductsBtn = () => (
   <Button variant="outline" asChild className="mb-6">
     <Link href={ROUTES.PRODUCTS}>
-      <ChevronLeft className="mr-2 h-4 w-4" /> Back to Products
+      <ChevronLeft /> Back to Products
     </Link>
   </Button>
 )

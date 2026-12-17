@@ -300,10 +300,6 @@ services:
   payment:
     build: ./stripe
     container_name: icecream-payment
-    # Migrate the payment DB to alembic head, then start the app in the same container.
-    # A DB created by acquiremock v1 (tables via create_all, no alembic_version)
-    # matches revision 0001_initial, so it is stamped first instead of re-created.
-    # The gunicorn line mirrors stripe/Dockerfile CMD; keep them in sync.
     command:
       - sh
       - -ec
@@ -346,11 +342,11 @@ services:
       - CURRENCY_SYMBOL=${CURRENCY_SYMBOL:-$}
       - API_KEY=${CONSUL_API_KEY_0}
       - ENABLE_EMBEDDED_WORKER=true
-      - ALLOW_LOCAL_WEBHOOKS=true # dev only: lets webhooks reach backend on Docker/private IPs (SSRF guard)
+      - ALLOW_LOCAL_WEBHOOKS=true
       - SMTP_HOST=mailpit
       - SMTP_PORT=1025
       - SMTP_USE_TLS=false
-      - SMTP_FROM_EMAIL=caretaker@icecream.com
+      - SMTP_FROM_EMAIL=${PAYMENT_CARETAKER_EMAIL}
     depends_on:
       postgresql:
         condition: service_healthy
@@ -361,8 +357,21 @@ services:
     networks:
       - icecream-network
 
+  internal-nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: icecream-internal-nginx
+    environment:
+      CONSUL_PORT: ${CONSUL_PORT}
+      CONSUL_API_KEY: ${CONSUL_API_KEY_0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - icecream-network
+
   mailpit:
-    image: axllent/mailpit:v1.28.2
+    image: axllent/mailpit:v1.35.0
     container_name: icecream-mailpit
     ports:
       - "${MAILPIT_UI_PORT}:8025"
@@ -372,6 +381,8 @@ services:
       MP_DATABASE: /data/mailpit.db
       MP_SMTP_AUTH_ACCEPT_ANY: 1
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
+      MP_WEBHOOK_URL: http://internal-nginx:8081/console/webhook/mail
+      MP_WEBHOOK_LIMIT: 0
     volumes:
       - ${MAILPIT_VOLUME}:/data
     networks:
