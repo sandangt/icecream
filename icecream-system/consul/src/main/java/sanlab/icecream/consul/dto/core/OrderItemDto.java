@@ -17,4 +17,6 @@ public class OrderItemDto {
     protected String note;
     protected Double price;
     protected Double discount;
+    protected Long createdAt;
+    protected Long modifiedAt;
 }

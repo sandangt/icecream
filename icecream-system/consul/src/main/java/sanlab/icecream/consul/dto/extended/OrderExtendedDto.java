@@ -15,6 +15,6 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OrderExtendedDto extends OrderDto {
-    private List<OrderItemDto> orderItems;
+    private List<OrderItemExtendedDto> orderItems;
     private AddressDto address;
 }

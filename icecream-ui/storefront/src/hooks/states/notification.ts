@@ -59,7 +59,7 @@ export const useNotiStore = create<State & Action>()(
     isUnnoticed: () => _get().unnoticed,
     setUnnoticed: (val: boolean) =>
       _set((state) => {
-        state.unnoticed = false
+        state.unnoticed = val
       }),
   })),
 )

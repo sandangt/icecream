@@ -93,7 +93,7 @@ export const useCart = () => {
     },
     isCartEmpty: isEmpty,
     syncUpCart: async () => {
-      const data = await queryClient.fetchQuery({
+      const data = await queryClient.query({
         queryKey: FETCH_CART_BY_CUSTOMER_ID(sessionHelper.userId),
         queryFn: () => fetchCart(sessionHelper.dataClient()),
       })

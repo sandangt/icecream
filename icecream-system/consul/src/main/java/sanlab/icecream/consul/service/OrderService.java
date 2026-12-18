@@ -40,8 +40,10 @@ import java.util.stream.Collectors;
 
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ADDRESS_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_CUSTOMER_NOT_FOUND;
+import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ORDER_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PAYMENT_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PERSIST_DATA_FAILED;
+import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PRODUCT_NOT_FOUND;
 import static sanlab.icecream.fundamentum.constant.EPaymentMethod.COD;
 
 @Service
@@ -81,10 +83,15 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public OrderExtendedDto get(UUID id) {
-        return orderRepository.findFirstByCustomer_UserId(id)
+    public List<OrderExtendedDto> getAll(UUID userId) {
+        return orderMapper.entityToExtendedDto(orderRepository.findAllByCustomer_UserIdOrderByModifiedAtDesc(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public OrderExtendedDto get(UUID userId, UUID orderId) {
+        return orderRepository.findFirstByIdAndCustomer_UserId(orderId, userId)
             .map(orderMapper::entityToExtendedDto)
-            .orElse(null);
+            .orElseThrow(() -> new IcRuntimeException(REPOSITORY_ORDER_NOT_FOUND, "id: %s".formatted(orderId)));
     }
 
     @Transactional
@@ -186,7 +193,6 @@ public class OrderService {
             .amount(payload.getAmount())
             .time(Instant.now().toEpochMilli())
             .orderId(order.getId())
-            .deliveryMethod(order.getDeliveryMethod())
             .deliveryMethod(order.getDeliveryMethod())
             .deliveryFee(String.valueOf(order.getDeliveryFee()))
             .paymentMethod(order.getPaymentMethod())

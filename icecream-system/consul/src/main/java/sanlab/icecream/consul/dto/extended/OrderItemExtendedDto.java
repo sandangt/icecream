@@ -4,15 +4,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.SuperBuilder;
-import sanlab.icecream.consul.dto.core.OrderDto;
 import sanlab.icecream.consul.dto.core.OrderItemDto;
-import sanlab.icecream.fundamentum.dto.core.ProductDto;
+import sanlab.icecream.fundamentum.dto.exntended.ProductExtendedDto;
 
 @SuperBuilder
 @Data
 @EqualsAndHashCode(callSuper = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OrderItemExtendedDto extends OrderItemDto {
-    private ProductDto product;
-    private OrderDto order;
+    private ProductExtendedDto product;
 }

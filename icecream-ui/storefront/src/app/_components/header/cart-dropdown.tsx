@@ -18,7 +18,7 @@ import { ProductHelper } from '@/lib/helpers'
 
 export const CartDropdown = () => {
   const { addToCart, deleteItemFromCart, removeFromCart, cart, isCartEmpty } = useCart()
-  return (
+  return isCartEmpty() ? null : (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Shopping Cart" className="relative">

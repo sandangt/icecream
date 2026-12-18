@@ -5,6 +5,7 @@ import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+import org.springframework.beans.factory.annotation.Value;
 import sanlab.icecream.consul.dto.core.OrderDto;
 import sanlab.icecream.consul.dto.extended.OrderExtendedDto;
 import sanlab.icecream.consul.model.Order;
@@ -12,7 +13,7 @@ import sanlab.icecream.consul.model.Order;
 import java.util.List;
 
 @Mapper(componentModel = "spring", uses = { SharedMapper.class, OrderItemMapper.class, AddressMapper.class })
-public interface OrderMapper {
+public abstract class OrderMapper {
 
     //region To DTO
     @Named("entityToDto")
@@ -21,11 +22,12 @@ public interface OrderMapper {
     @Mapping(target = "orderStatus", source = "orderStatus", qualifiedByName = "nameToEOrderStatus")
     @Mapping(target = "deliveryStatus", source = "deliveryStatus", qualifiedByName = "nameToEDeliveryStatus")
     @Mapping(target = "paymentStatus", source = "paymentStatus", qualifiedByName = "nameToEPaymentStatus")
-    OrderDto entityToDto(Order order);
+    @Mapping(target = "paymentUrl", source = "paymentId", qualifiedByName = "paymentIdToUrl")
+    public abstract OrderDto entityToDto(Order order);
 
     @Named("entityToDtoIter")
     @IterableMapping(qualifiedByName = "entityToDto")
-    List<OrderDto> entityToDto(List<Order> orders);
+    public abstract List<OrderDto> entityToDto(List<Order> orders);
 
     @Named("entityToExtendedDto")
     @Mapping(target = "deliveryMethod", source = "deliveryMethod", qualifiedByName = "nameToEDeliveryMethod")
@@ -33,11 +35,12 @@ public interface OrderMapper {
     @Mapping(target = "orderStatus", source = "orderStatus", qualifiedByName = "nameToEOrderStatus")
     @Mapping(target = "deliveryStatus", source = "deliveryStatus", qualifiedByName = "nameToEDeliveryStatus")
     @Mapping(target = "paymentStatus", source = "paymentStatus", qualifiedByName = "nameToEPaymentStatus")
-    OrderExtendedDto entityToExtendedDto(Order order);
+    @Mapping(target = "paymentUrl", source = "paymentId", qualifiedByName = "paymentIdToUrl")
+    public abstract OrderExtendedDto entityToExtendedDto(Order order);
 
     @Named("entityToExtendedDtoIter")
     @IterableMapping(qualifiedByName = "entityToExtendedDto")
-    List<OrderExtendedDto> entityToExtendedDto(List<Order> orders);
+    public abstract List<OrderExtendedDto> entityToExtendedDto(List<Order> orders);
     //endregion
 
     //region To Entity
@@ -48,11 +51,22 @@ public interface OrderMapper {
     @Mapping(target = "orderStatus", source = "orderStatus", qualifiedByName = "eOrderStatusToName")
     @Mapping(target = "deliveryStatus", source = "deliveryStatus", qualifiedByName = "eDeliveryStatusToName")
     @Mapping(target = "paymentStatus", source = "paymentStatus", qualifiedByName = "ePaymentStatusToName")
-    Order dtoToEntity(OrderDto orderDto);
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "modifiedAt", ignore = true)
+    public abstract Order dtoToEntity(OrderDto orderDto);
 
     @Named("dtoToEntityIter")
     @IterableMapping(qualifiedByName = "dtoToEntity")
-    List<Order> dtoToEntity(List<OrderDto> orderDtos);
+    public abstract List<Order> dtoToEntity(List<OrderDto> orderDtos);
     //endregion
+
+    @Value("${app.payment.url}")
+    protected String paymentUrl;
+
+    @Named("paymentIdToUrl")
+    protected String paymentIdToUrl(String paymentId) {
+        if (paymentId == null) return null;
+        return paymentUrl + "/checkout/" + paymentId;
+    }
 
 }

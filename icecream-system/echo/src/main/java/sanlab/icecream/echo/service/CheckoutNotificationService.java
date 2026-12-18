@@ -31,7 +31,6 @@ public class CheckoutNotificationService {
 
     private final EMailRepository emailRepository;
 
-
     public void notifyCheckout(CheckoutNotificationDto payload) {
         sendCheckoutSummaryEmail(payload);
     }

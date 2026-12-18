@@ -1,3 +1,3 @@
-import { fetchNewMessages } from './bell-notification'
+import { fetchAllMessages, fetchNewMessages, requestSetMessagesSeen } from './bell-notification'
 
-export { fetchNewMessages }
+export { fetchNewMessages, fetchAllMessages, requestSetMessagesSeen }

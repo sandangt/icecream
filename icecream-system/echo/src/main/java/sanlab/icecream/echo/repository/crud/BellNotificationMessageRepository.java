@@ -8,12 +8,12 @@ import sanlab.icecream.echo.model.BellNotificationMessage;
 import java.util.List;
 import java.util.UUID;
 
-public interface BellNotificationMessageRepository extends MongoRepository<BellNotificationMessage, ObjectId> {
+public interface BellNotificationMessageRepository extends MongoRepository<BellNotificationMessage, ObjectId>, BellNotificationMessageExtendRepository {
 
-    List<BellNotificationMessage> findAllByEmail(String username);
-    List<BellNotificationMessage> findAllByUserId(UUID userId);
+    List<BellNotificationMessage> findAllByEmailOrderByCreatedAtDesc(String email);
+    List<BellNotificationMessage> findAllByUserIdOrderByCreatedAtDesc(UUID userId);
     @Query("{'seen': false, 'email': ?0}")
-    List<BellNotificationMessage> findAllByUnSeenAndEmail(String email);
+    List<BellNotificationMessage> findAllByUnSeenAndEmailOrderByCreatedAtDesc(String email);
     boolean existsByEmailIdAndEmailMessageId(String emailId, String emailMessageId);
 
 }

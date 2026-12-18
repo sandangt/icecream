@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,11 +22,13 @@ import sanlab.icecream.consul.viewmodel.request.OrderRequest;
 import sanlab.icecream.consul.viewmodel.response.CreateOrderResponse;
 import sanlab.icecream.fundamentum.exception.IcRuntimeException;
 
+import java.util.List;
 import java.util.UUID;
 
 import static sanlab.icecream.consul.exception.ConsulErrorModel.PAYMENT_REQUEST_INVOICE_FAILED;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ADDRESS_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_CUSTOMER_NOT_FOUND;
+import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ORDER_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PERSIST_DATA_FAILED;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.SECURITY_USER_PRINCIPAL_INVALID;
 import static sanlab.icecream.fundamentum.constant.EPreAuthorizeRole.HAS_ROLE_NORMIE_AND_WATCHER;
@@ -39,15 +42,31 @@ public class OrderController {
     private final OrderService service;
 
     @GetMapping
-    public ResponseEntity<OrderExtendedDto> get() {
+    public ResponseEntity<List<OrderExtendedDto>> getAll() {
         try {
             var userDetails = SecurityContextUtils.getRegisteredUserInfo();
-            var result = service.get(UUID.fromString(userDetails.getSub()));
+            var result = service.getAll(UUID.fromString(userDetails.getSub()));
             return ResponseEntity.ok(result);
         } catch (IcRuntimeException ex) {
             var error =ex.getError();
             if (SECURITY_USER_PRINCIPAL_INVALID.equals(error)) throw new HttpUnauthorizedException(ex);
             throw new HttpInternalServerErrorException(ex);
+        }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<OrderExtendedDto> get(@PathVariable UUID id) {
+        try {
+            var userDetails = SecurityContextUtils.getRegisteredUserInfo();
+            var result = service.get(UUID.fromString(userDetails.getSub()), id);
+            return ResponseEntity.ok(result);
+        } catch (IcRuntimeException ex) {
+            var error =ex.getError();
+            throw switch (error) {
+                case SECURITY_USER_PRINCIPAL_INVALID -> new HttpUnauthorizedException(ex);
+                case REPOSITORY_ORDER_NOT_FOUND -> new HttpNotFoundException(ex);
+                default -> new HttpInternalServerErrorException(ex);
+            };
         }
     }
 
