@@ -1,10 +1,25 @@
 fullnameOverride: mailpit
 
+image:
+  repository: code.sanlab.zone/sandang/mailpit
+  tag: v1.35.0
+  pullPolicy: IfNotPresent
+
+config:
+  existingConfigMap: icecream-configmaps
+
+auth:
+  existingSecret: icecream-credentials
+
 service:
   type: ClusterIP
   clusterIp:
     httpPort: 38210
     smtpPort: 38010
+
+extraEnv:
+  - name: MP_WEBHOOK_URL
+    value: http://nginx-internal.icecream-internal.svc.cluster.local:38013/console/webhook/mail
 
 persistence:
   size: 1Gi

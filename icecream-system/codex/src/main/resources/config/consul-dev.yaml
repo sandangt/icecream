@@ -88,5 +88,6 @@ app:
     caretaker-email: ${PAYMENT_CARETAKER_EMAIL}
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET}
+      url: ${PAYMENT_WEBHOOK_URL}
   storefront:
     url: ${STOREFRONT_URL}

@@ -1,0 +1,27 @@
+nameOverride: nginx-internal
+fullnameOverride: nginx-internal
+
+profile: internal
+
+image:
+  repository: code.sanlab.zone/sandang/nginx
+  tag: 1.29-alpine
+  pullPolicy: IfNotPresent
+
+config:
+  existingConfigMap: icecream-configmaps
+
+auth:
+  existingSecret: icecream-credentials
+
+service:
+  type: ClusterIP
+  port: 38013
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi

@@ -13,6 +13,10 @@ auth:
 
 config:
   existingConfigMap: ''
+  currency:
+    code: USD
+    symbol: '$'
+  allowLocalWebhooks: false
 
 service:
   type: ClusterIP

@@ -2,7 +2,7 @@ nameOverride: consul
 fullnameOverride: icecream-consul
 image:
   repository: ghcr.io/sandangt/icecream-consul-app
-  tag: sha-a4e423d
+  tag: sha-075e43b
 
 config:
   existingConfigMap: icecream-configmaps
@@ -34,6 +34,8 @@ extraEnv:
     value: otlp
   - name: OTEL_SERVICE_NAME
     value: icecream-consul
+  - name: PAYMENT_WEBHOOK_URL
+    value: http://apisix-internal-gateway.icecream-internal.svc.cluster.local/consul/console/webhook/payment
 
 probes:
   startup:

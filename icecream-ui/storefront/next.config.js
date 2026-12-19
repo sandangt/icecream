@@ -1,9 +1,7 @@
 const nextConfig = {
   env: {},
   images: {
-    // Next 16 blocks image optimization for local/private hosts (the local Garage storage on
-    // localhost:38012). Allow it in development only.
-    dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
+    dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
         protocol: 'https',

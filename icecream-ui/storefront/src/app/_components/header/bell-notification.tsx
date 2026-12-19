@@ -34,7 +34,7 @@ export const BellNotification = () => {
   }
 
   return (
-    <Popover open={open} onOpenChange={handleOpenChange} on>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
           <Bell className="text-foreground" />

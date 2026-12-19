@@ -19,6 +19,7 @@ vars:
     - grafana
     - otel-collector
     - apisix-internal
+    - nginx-internal
   PUBLIC_INFRA_LIST:
     - icecream-identity
     - icecream-payment
@@ -77,8 +78,6 @@ vars:
       value: '{{.CONSUL_API_KEY_1}}'
     - name: PAYMENT_WEBHOOK_SECRET
       value: '{{.PAYMENT_WEBHOOK_SECRET}}'
-    - name: PAYMENT_DATABASE_URL
-      value: '{{.PAYMENT_DATABASE_URL}}'
     - name: APISIX_ADMIN_PASSWORD
       value: '{{.APISIX_ADMIN_PASSWORD}}'
     - name: APISIX_VIEWER_PASSWORD
@@ -106,6 +105,10 @@ vars:
       value: '{{.CONSUL_API_KEY_0}}'
     - name: PAYMENT_WEBHOOK_SECRET
       value: '{{.PAYMENT_WEBHOOK_SECRET}}'
+    - name: PAYMENT_SESSION_SECRET
+      value: '{{.PAYMENT_SESSION_SECRET}}'
+    - name: PAYMENT_ADMIN_PASSWORD_HASH
+      value: '{{.PAYMENT_ADMIN_PASSWORD_HASH}}'
     - name: PAYMENT_DATABASE_URL
       value: '{{.PAYMENT_DATABASE_URL}}'
   INTERNAL_PARAMETER_LIST:
@@ -175,6 +178,8 @@ vars:
       value: '{{.MAILPIT_PORT}}'
     - name: MAILPIT_UI_PORT
       value: '{{.MAILPIT_UI_PORT}}'
+    - name: PAYMENT_CARETAKER_EMAIL
+      value: '{{.PAYMENT_CARETAKER_EMAIL}}'
     - name: ZOOKEEPER_URL
       value: '{{.ZOOKEEPER_HOST}}:{{.ZOOKEEPER_PORT}}'
     - name: KAFKA_HOST
@@ -276,7 +281,13 @@ vars:
     - name: CONFLUX_RSOCKET_HOST
       value: '{{.CONFLUX_RSOCKET_HOST}}'
     - name: PAYMENT_URL
-      value: '{{.PAYMENT_URL}}'
+      value: '{{.PUBLIC_PAYMENT_URL}}'
+    - name: NGINX_INTERNAL_PROTOCOL
+      value: '{{.NGINX_INTERNAL_PROTOCOL}}'
+    - name: NGINX_INTERNAL_HOST
+      value: '{{.NGINX_INTERNAL_HOST}}'
+    - name: NGINX_INTERNAL_PORT
+      value: '{{.NGINX_INTERNAL_PORT}}'
     - name: ICECREAM_VOLUME
       value: ''
   PUBLIC_PARAMETER_LIST:
@@ -296,6 +307,14 @@ vars:
       value: '{{.PAYMENT_PORT}}'
     - name: PUBLIC_PAYMENT_URL
       value: '{{.PUBLIC_PAYMENT_URL}}'
+    - name: PAYMENT_ADMIN_USERNAME
+      value: '{{.PAYMENT_ADMIN_USERNAME}}'
+    - name: PAYMENT_CARETAKER_EMAIL
+      value: '{{.PAYMENT_CARETAKER_EMAIL}}'
+    - name: MAILPIT_HOST
+      value: '{{.MAILPIT_HOST}}'
+    - name: MAILPIT_PORT
+      value: '{{.MAILPIT_PORT}}'
   
   PROFILE: '{{.PROFILE | default "develop"}}'
 
@@ -347,6 +366,8 @@ tasks:
       TARGET_PATH="{{.PATH}}"
       if [[ "$TARGET_PATH" == *"apisix"* ]]; then
         CHART_DIR="./infras/apisix/charts"
+      elif [[ "$TARGET_PATH" == *"nginx"* ]]; then
+        CHART_DIR="./infras/nginx/charts"
       else
         CHART_DIR="$TARGET_PATH/charts"
       fi
@@ -355,6 +376,8 @@ tasks:
       TARGET_PATH={{.PATH}}
       if [[ $TARGET_PATH == *"apisix"* ]]; then
         helm dependency update "./infras/apisix"
+      elif [[ $TARGET_PATH == *"nginx"* ]]; then
+        helm dependency update "./infras/nginx"
       else
         helm dependency update "$TARGET_PATH"
       fi
@@ -382,6 +405,8 @@ tasks:
       INFRA_NAME="{{index .CLI_ARGS_LIST 0}}"
       if [[ "$INFRA_NAME" == *"apisix"* ]]; then
         test -d ./infras/apisix && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
+      elif [[ "$INFRA_NAME" == *"nginx"* ]]; then
+        test -d ./infras/nginx && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
       else
         test -d ./infras/"$INFRA_NAME" && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
       fi
@@ -390,6 +415,8 @@ tasks:
       NAMESPACE="{{index .CLI_ARGS_LIST 1}}"
       if [[ "$INFRA_NAME" == *"apisix"* ]]; then
         helm template ./infras/apisix -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
+      elif [[ "$INFRA_NAME" == *"nginx"* ]]; then
+        helm template ./infras/nginx -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
       else
         helm template ./infras/"$INFRA_NAME" -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
       fi
@@ -414,6 +441,8 @@ tasks:
       INFRA_NAME="{{index .CLI_ARGS_LIST 0}}"
       if [[ "$INFRA_NAME" == *"apisix"* ]]; then
         test -d ./infras/apisix && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
+      elif [[ "$INFRA_NAME" == *"nginx"* ]]; then
+        test -d ./infras/nginx && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
       else
         test -d ./infras/"$INFRA_NAME" && test -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml
       fi
@@ -422,6 +451,8 @@ tasks:
       NAMESPACE="{{index .CLI_ARGS_LIST 1}}"
       if [[ "$INFRA_NAME" == *"apisix"* ]]; then
         helm upgrade --install "$INFRA_NAME" ./infras/apisix -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
+      elif [[ "$INFRA_NAME" == *"nginx"* ]]; then
+        helm upgrade --install "$INFRA_NAME" ./infras/nginx -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
       else
         helm upgrade --install "$INFRA_NAME" ./infras/"$INFRA_NAME" -f ./environments/{{.PROFILE}}/infras/"$INFRA_NAME".yaml -n "$NAMESPACE"
       fi
@@ -430,12 +461,16 @@ tasks:
     if: |
       if [[ "{{.NAME}}" == *"apisix"* ]]; then
         test -d ./infras/apisix && test -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml
+      elif [[ "{{.NAME}}" == *"nginx"* ]]; then
+        test -d ./infras/nginx && test -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml
       else
         test -d ./infras/{{.NAME}} && test -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml
       fi
     cmd: |
       if [[ "{{.NAME}}" == *"apisix"* ]]; then
         helm upgrade --install {{.NAME}} ./infras/apisix -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml -n {{.NAMESPACE}}
+      elif [[ "{{.NAME}}" == *"nginx"* ]]; then
+        helm upgrade --install {{.NAME}} ./infras/nginx -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml -n {{.NAMESPACE}}
       else
         helm upgrade --install {{.NAME}} ./infras/{{.NAME}} -f ./environments/{{.PROFILE}}/infras/{{.NAME}}.yaml -n {{.NAMESPACE}}
       fi

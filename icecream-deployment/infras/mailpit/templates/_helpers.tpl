@@ -19,3 +19,19 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
+
+{{- define "mailpit.secretName" -}}
+{{- if and .Values.auth .Values.auth.existingSecret -}}
+{{- .Values.auth.existingSecret -}}
+{{- else -}}
+{{- include "mailpit.fullname" . -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "mailpit.configMapName" -}}
+{{- if and .Values.config .Values.config.existingConfigMap -}}
+{{- .Values.config.existingConfigMap -}}
+{{- else -}}
+{{- include "mailpit.fullname" . -}}
+{{- end -}}
+{{- end -}}

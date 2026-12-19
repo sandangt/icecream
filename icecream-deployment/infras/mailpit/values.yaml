@@ -11,6 +11,10 @@ config:
   maxMessages: 5000
   smtpAuthAcceptAny: true
   smtpAuthAllowInsecure: true
+  existingConfigMap: ''
+
+auth:
+  existingSecret: ''
 
 service:
   type: ClusterIP

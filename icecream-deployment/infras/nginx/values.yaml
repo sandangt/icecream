@@ -1,0 +1,35 @@
+nameOverride: ''
+fullnameOverride: ''
+
+profile: internal
+
+image:
+  repository: code.sanlab.zone/sandang/nginx
+  tag: 1.29-alpine
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+auth:
+  existingSecret: ''
+
+config:
+  existingConfigMap: ''
+
+service:
+  type: ClusterIP
+  port: 8081
+  nodePort: null
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi
+
+podSecurityContext: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+imagePullSecrets: []

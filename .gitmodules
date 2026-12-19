@@ -5,3 +5,4 @@
 [submodule "icecream-image/icecream-payment"]
 	path = icecream-image/icecream-payment
 	url = https://github.com/sandangt/acquiremock.git
+	branch = happy-case

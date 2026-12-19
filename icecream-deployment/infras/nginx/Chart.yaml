@@ -1,0 +1,6 @@
+apiVersion: v2
+name: nginx
+description: Internal nginx for the icecream platform. Forwards Mailpit webhooks to Consul with the API key attached.
+type: application
+version: 0.1.0
+appVersion: 1.29-alpine

@@ -30,7 +30,7 @@
   "enabled": true,
   "sslRequired": "none",
   "registrationAllowed": false,
-  "registrationEmailAsUsername": false,
+  "registrationEmailAsUsername": true,
   "rememberMe": false,
   "verifyEmail": false,
   "loginWithEmailAllowed": true,
@@ -320,15 +320,15 @@
                 "query-users",
                 "manage-realm",
                 "view-authorization",
-                "view-events",
                 "manage-organizations",
+                "view-events",
                 "manage-users",
                 "query-realms",
                 "impersonation",
                 "query-clients",
                 "manage-clients",
-                "view-users",
                 "query-organizations",
+                "view-users",
                 "manage-events",
                 "manage-identity-providers",
                 "view-identity-providers",
@@ -1756,14 +1756,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
+            "saml-user-attribute-mapper",
             "oidc-full-name-mapper",
             "oidc-usermodel-property-mapper",
-            "oidc-usermodel-attribute-mapper",
-            "saml-role-list-mapper",
-            "saml-user-attribute-mapper",
             "oidc-address-mapper",
+            "saml-user-property-mapper",
             "oidc-sha256-pairwise-sub-mapper",
-            "saml-user-property-mapper"
+            "oidc-usermodel-attribute-mapper",
+            "saml-role-list-mapper"
           ]
         }
       },
@@ -1775,14 +1775,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
-            "oidc-sha256-pairwise-sub-mapper",
-            "oidc-full-name-mapper",
-            "oidc-usermodel-property-mapper",
-            "saml-role-list-mapper",
-            "saml-user-attribute-mapper",
             "saml-user-property-mapper",
+            "oidc-usermodel-property-mapper",
+            "oidc-address-mapper",
+            "saml-role-list-mapper",
             "oidc-usermodel-attribute-mapper",
-            "oidc-address-mapper"
+            "saml-user-attribute-mapper",
+            "oidc-full-name-mapper",
+            "oidc-sha256-pairwise-sub-mapper"
           ]
         }
       },
@@ -1924,6 +1924,9 @@
         "providerId": "aes-generated",
         "subComponents": {},
         "config": {
+          "secretSize": [
+            "32"
+          ],
           "priority": [
             "100"
           ]
@@ -2660,7 +2663,7 @@
     "actionTokenGeneratedByUserLifespan.reset-credentials": "",
     "darkMode": "true"
   },
-  "keycloakVersion": "26.8.2",
+  "keycloakVersion": "26.8.3",
   "userManagedAccessAllowed": false,
   "organizationsEnabled": false,
   "verifiableCredentialsEnabled": false,

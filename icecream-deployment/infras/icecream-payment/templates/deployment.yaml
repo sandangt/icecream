@@ -26,11 +26,76 @@ spec:
         - name: stripe
           image: '{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}'
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - sh
+            - -ec
+            - |
+              set +e
+              python - <<'PY'
+              import asyncio, os
+              import sqlalchemy as sa
+              from sqlalchemy.ext.asyncio import create_async_engine
+
+              async def main():
+                  engine = create_async_engine(os.environ["DATABASE_URL"])
+                  async with engine.connect() as conn:
+                      tables = await conn.run_sync(lambda c: sa.inspect(c).get_table_names())
+                  await engine.dispose()
+                  return "payments" in tables and "alembic_version" not in tables
+
+              raise SystemExit(10 if asyncio.run(main()) else 0)
+              PY
+              rc=$?
+              set -e
+              if [ "$rc" = 10 ]; then
+                echo "Pre-alembic schema detected: stamping 0001_initial"
+                alembic stamp 0001_initial
+              elif [ "$rc" != 0 ]; then
+                exit "$rc"
+              fi
+              alembic upgrade head
+              exec gunicorn app.main:app --workers ${WORKERS:-2} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${PORT:-8000}
           env:
+            - name: ENABLE_EMBEDDED_WORKER
+              value: 'true'
+            - name: SMTP_USE_TLS
+              value: 'false'
             - name: CURRENCY_CODE
-              value: USD
+              value: {{ .Values.config.currency.code | quote }}
             - name: CURRENCY_SYMBOL
-              value: $
+              value: {{ .Values.config.currency.symbol | quote }}
+            - name: ALLOW_LOCAL_WEBHOOKS
+              value: {{ .Values.config.allowLocalWebhooks | quote }}
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "payment.secretName" .}}
+                  key: PAYMENT_SESSION_SECRET
+            - name: ADMIN_PASSWORD_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "payment.secretName" .}}
+                  key: PAYMENT_ADMIN_PASSWORD_HASH
+            - name: ADMIN_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "payment.configMapName" . }}
+                  key: PAYMENT_ADMIN_USERNAME
+            - name: SMTP_FROM_EMAIL
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "payment.configMapName" . }}
+                  key: PAYMENT_CARETAKER_EMAIL
+            - name: SMTP_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "payment.configMapName" . }}
+                  key: MAILPIT_HOST
+            - name: SMTP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "payment.configMapName" . }}
+                  key: MAILPIT_PORT
             - name: API_KEY
               valueFrom:
                 secretKeyRef:
