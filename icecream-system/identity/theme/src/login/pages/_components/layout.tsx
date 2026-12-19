@@ -102,7 +102,7 @@ export const BaseLayout = (props: TemplateProps<KcContext, I18n>) => {
           {enabledLanguages.length > 1 && (
             <nav aria-label={msgStr('languages')} className="flex justify-end">
               <details className="relative text-sm">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md border border-input bg-background px-3 py-1.5 font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-md border border-input bg-background px-3 py-1.5 font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   <Globe className="h-4 w-4" aria-hidden />
                   {currentLanguage.label}
                   <ChevronDown className="h-4 w-4" aria-hidden />
@@ -113,7 +113,7 @@ export const BaseLayout = (props: TemplateProps<KcContext, I18n>) => {
                       <a
                         href={href}
                         aria-current={languageTag === currentLanguage.languageTag ? 'true' : undefined}
-                        className="block rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-foreground aria-[current=true]:font-semibold"
+                        className="block rounded-sm px-2 py-1.5 hover:bg-accent hover:text-accent-foreground aria-current:font-semibold"
                       >
                         {label}
                       </a>
@@ -135,7 +135,7 @@ export const BaseLayout = (props: TemplateProps<KcContext, I18n>) => {
                   href={url.loginRestartFlowUrl}
                   aria-label={msgStr('restartLoginTooltip')}
                   title={msgStr('restartLoginTooltip')}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden />
                 </a>

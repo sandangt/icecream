@@ -1,86 +1,81 @@
 'use client'
 
-import { format } from 'date-fns'
 import { Bell } from 'lucide-react'
+import Link from 'next/link'
+import { useState } from 'react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { useNotification } from '@/hooks'
-import { DATETIME_FORMATS } from '@/lib/constants'
-import { cn, truncateTxt } from '@/lib/utils'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useTabNotiCount, useNotification } from '@/hooks'
+import { ROUTES } from '@/lib/constants'
+import { NotificationMessage } from '@/models'
+
+import { NotificationItem } from '../notifications'
+
+const PANEL_MESSAGE_LIMIT = 5
+export const sortNewestFirst = (messages: NotificationMessage[]): NotificationMessage[] =>
+  [...(messages ?? [])].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))
 
 export const BellNotification = () => {
-  const { isUnnoticed, getNewMessageNum, getNewMessages, setUnnoticed } = useNotification()
+  const { isUnnoticed, getNewMessageNum, getNewMessages, seen } = useNotification()
+  const [open, setOpen] = useState(false)
+  const newMessageNum = getNewMessageNum() ?? 0
+  const badgeCount = isUnnoticed() && newMessageNum > 0 ? newMessageNum : 0
+  const messages = sortNewestFirst(getNewMessages()).slice(0, PANEL_MESSAGE_LIMIT)
 
-  const handleNotificationMenuOpen = (open: boolean) => {
-    setUnnoticed(false)
+  useTabNotiCount(badgeCount)
+
+  const handleOpenChange = (value: boolean) => {
+    setOpen(value)
+    if (value) {
+      seen()
+    }
   }
 
   return (
-    <DropdownMenu onOpenChange={handleNotificationMenuOpen}>
-      <DropdownMenuTrigger asChild>
+    <Popover open={open} onOpenChange={handleOpenChange}>
+      <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
-          <Bell className="h-5 w-5 sm:h-6 sm:w-6 text-foreground" />
-          {isUnnoticed() && getNewMessageNum() > 0 ? (
+          <Bell className="text-foreground" />
+          {badgeCount > 0 ? (
             <Badge
               variant="destructive"
               className="absolute -top-1 -right-1 px-1.5 h-5 min-w-[20px] flex items-center justify-center text-xs"
             >
-              {getNewMessageNum()}
+              {badgeCount}
             </Badge>
           ) : null}
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-96">
-        <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {getNewMessages()?.length > 0 ? (
-          <div className="max-h-[400px] overflow-y-auto p-1">
-            {getNewMessages().map((message) => (
-              <DropdownMenuItem
-                key={message.id}
-                asChild
-                className={cn(
-                  'h-auto cursor-pointer p-0 focus:bg-accent',
-                  !message.seen && 'bg-secondary/50',
-                )}
-              >
-                {/* <Link href={notification.link || '#'} className="block p-3"> */}
-                <div className="flex items-start gap-3">
-                  <div
-                    className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 transition-opacity duration-500"
-                    style={{ opacity: message.seen ? 0 : 1 }}
-                  />
-                  <div className="flex-grow">
-                    <p className="text-sm text-foreground whitespace-normal font-bold">
-                      {message.title}
-                    </p>
-                    <p className="text-sm text-foreground whitespace-normal">
-                      {truncateTxt(message.content, 50)}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {format(message.createdAt, DATETIME_FORMATS.DATE_TEXT_SHORT)}
-                    </p>
-                  </div>
-                </div>
-                {/* </Link> */}
-              </DropdownMenuItem>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-96 p-0">
+        <div className="flex items-baseline justify-between px-4 py-3 border-b">
+          <h2 className="font-headline font-semibold">Notifications</h2>
+          {newMessageNum > 0 && (
+            <span className="text-sm text-muted-foreground">{newMessageNum} new</span>
+          )}
+        </div>
+        {messages.length > 0 ? (
+          <ul className="max-h-[400px] overflow-y-auto p-2 flex flex-col gap-1">
+            {messages.map((message) => (
+              <li key={message.id} className="rounded-md p-2 hover:bg-secondary transition-colors">
+                <NotificationItem message={message} clamp />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <div className="p-4 text-center text-muted-foreground">
             You have no new notifications.
           </div>
         )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+        <div className="border-t p-2">
+          <Button variant="ghost" className="w-full" asChild>
+            <Link href={ROUTES.NOTIFICATIONS} onClick={() => setOpen(false)}>
+              View All Notifications
+            </Link>
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }

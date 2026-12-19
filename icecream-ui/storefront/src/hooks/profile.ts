@@ -17,7 +17,7 @@ export const useProfile = () => {
   return {
     getProfile,
     fetchProfile: async () => {
-      const data = await queryClient.fetchQuery({
+      const data = await queryClient.query({
         queryKey: FETCH_PROFILE_BY_SESSION(sessionHelper.dataClient()),
         queryFn: () => fetchCustomerProfile(sessionHelper.dataClient()),
       })

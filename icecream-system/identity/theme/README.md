@@ -26,7 +26,7 @@ pnpm dev
 
 # Format, lint (Oxlint, type-aware) and type-check
 pnpm check        # vp check
-pnpm format       # vp fmt (Oxfmt; same style as the storefront's Prettier config)
+pnpm format       # vp fmt (Oxfmt; same style as the storefront)
 
 # Type-check, build (Rolldown) and package the jar -> dist_keycloak/keycloak-theme-icecream.jar
 pnpm build-keycloak-theme

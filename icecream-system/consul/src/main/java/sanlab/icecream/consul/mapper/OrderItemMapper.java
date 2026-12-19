@@ -33,6 +33,8 @@ public interface OrderItemMapper {
     @Named("dtoToEntity")
     @Mapping(target = "product", ignore = true)
     @Mapping(target = "order", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "modifiedAt", ignore = true)
     OrderItem dtoToEntity(OrderItemDto orderItemDto);
 
     @Named("dtoToEntityIter")

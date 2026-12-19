@@ -31,14 +31,14 @@ export const CartItem: FC<Props> = ({ item, quantity }) => {
           className="rounded-md object-cover aspect-square"
         />
       </Link>
-      <div className="flex-grow">
+      <div className="grow">
         <Link href={`/products/${productService.slug}`}>
           <h3 className="font-semibold text-lg hover:text-primary transition-colors">
             {productService.name}
           </h3>
         </Link>
         {/* <p className="text-sm text-muted-foreground">{item.category}</p> */}
-        <p className="text-md font-medium text-primary">${productService?.price?.toFixed(2)}</p>
+        <p className="text-base font-medium text-primary">${productService?.price?.toFixed(2)}</p>
       </div>
       <div className="flex items-center gap-2">
         <Button
@@ -48,7 +48,7 @@ export const CartItem: FC<Props> = ({ item, quantity }) => {
           disabled={quantity === 1}
           aria-label="Decrease quantity"
         >
-          <Minus className="h-4 w-4" />
+          <Minus />
         </Button>
         <Input
           type="number"
@@ -64,7 +64,7 @@ export const CartItem: FC<Props> = ({ item, quantity }) => {
           onClick={() => addToCart(productService.get())}
           aria-label="Increase quantity"
         >
-          <Plus className="h-4 w-4" />
+          <Plus />
         </Button>
       </div>
       <p className="font-semibold text-lg w-24 text-right">
@@ -77,7 +77,7 @@ export const CartItem: FC<Props> = ({ item, quantity }) => {
         className="text-muted-foreground hover:text-destructive"
         aria-label="Remove item"
       >
-        <Trash2 className="h-5 w-5" />
+        <Trash2 />
       </Button>
     </div>
   )

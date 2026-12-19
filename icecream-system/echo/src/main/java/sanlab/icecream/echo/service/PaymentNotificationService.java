@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import sanlab.icecream.echo.model.BellNotificationMessage;
 import sanlab.icecream.echo.repository.crud.BellNotificationMessageRepository;
 import sanlab.icecream.echo.repository.mail.EMailRepository;
@@ -38,6 +39,7 @@ public class PaymentNotificationService {
     private final BellNotificationMessageRepository notiRepository;
     private final WSRepository wsRepository;
 
+    @Transactional
     public void notifyPayment(PaymentNotificationDto payload) {
         sendSuccessfulPaymentEmail(payload);
     }

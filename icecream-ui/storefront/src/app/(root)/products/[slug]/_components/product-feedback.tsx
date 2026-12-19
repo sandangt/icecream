@@ -38,7 +38,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
-import { Spinner } from '@/components/ui/sprinner'
+import { Spinner } from '@/components/ui/spinner'
 import { StarRating } from '@/components/ui/star-rating'
 import { Textarea } from '@/components/ui/textarea'
 import { DATETIME_FORMATS } from '@/lib/constants'
@@ -272,7 +272,7 @@ export const ProductFeedback: FC<Props> = ({ product, averageStar, totalFeedback
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="w-[200px] justify-between">
                 <span>{getSortLabel()}</span>
-                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                <ChevronsUpDown className="opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-[200px]">
@@ -320,11 +320,7 @@ export const ProductFeedback: FC<Props> = ({ product, averageStar, totalFeedback
           </DropdownMenu>
           {sessionHelper.isLoggedInClient() ? (
             <Button onClick={() => setShowCreateForm(!showCreateForm)} variant="outline">
-              {showCreateForm ? (
-                <X className="mr-2 h-4 w-4" />
-              ) : (
-                <PenSquare className="mr-2 h-4 w-4" />
-              )}
+              {showCreateForm ? <X /> : <PenSquare />}
               {showCreateForm ? 'Cancel' : 'Write a Review'}
             </Button>
           ) : null}
@@ -491,7 +487,7 @@ const FeedbackItem = ({ feedback, onDelete, onEdit }: FeedbackItemProps) => {
             {isOwner ? (
               <div className="flex gap-1">
                 <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => onEdit(id)}>
-                  <Pencil className="h-4 w-4" />
+                  <Pencil />
                 </Button>
                 <Button
                   variant="ghost"
@@ -499,7 +495,7 @@ const FeedbackItem = ({ feedback, onDelete, onEdit }: FeedbackItemProps) => {
                   className="h-7 w-7 text-destructive hover:text-destructive"
                   onClick={() => onDelete(id)}
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 />
                 </Button>
               </div>
             ) : null}

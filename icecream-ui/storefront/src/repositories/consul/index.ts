@@ -16,7 +16,7 @@ import {
   requestFeedbacksByProductId,
   requestUpdateFeedback,
 } from './feedbacks'
-import { requestCreateOrder } from './orders'
+import { fetchOrderById, fetchOrders, requestCreateOrder } from './orders'
 import {
   queryProducts,
   requestFeaturedProducts,
@@ -41,6 +41,8 @@ export {
   fetchCart,
   requestResetCart,
   requestCreateOrder,
+  fetchOrders,
+  fetchOrderById,
   requestFeedbacksByProductId,
   requestFeedbackStatByProductId,
   requestCreateFeedback,

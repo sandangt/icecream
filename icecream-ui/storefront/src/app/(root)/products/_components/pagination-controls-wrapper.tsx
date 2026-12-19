@@ -20,6 +20,7 @@ export const PaginationControls: FC<Props> = ({ currentPage, totalPages, showCon
 
   const renderPageLink = (page: number, children: ReactNode) => (
     <Link
+      key={page}
       href={generateUrlPath(currentPath, [], {
         ...qs.parse(queryParams.toString()),
         page,

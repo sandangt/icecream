@@ -3,7 +3,7 @@ fullnameOverride: icecream-storefront
 
 image:
   repository: ghcr.io/sandangt/icecream-storefront-app
-  tag: sha-a4e423d 
+  tag: sha-7019c57
 
 auth:
   existingSecret: icecream-credentials

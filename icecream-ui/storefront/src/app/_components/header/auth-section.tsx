@@ -1,4 +1,4 @@
-import { LogOut, User } from 'lucide-react'
+import { LogOut, Package, User } from 'lucide-react'
 import Link from 'next/link'
 import { FC } from 'react'
 
@@ -68,7 +68,7 @@ const UserProfileSection: FC<UserProfileSectionProps> = async ({ session }) => {
           <Avatar className="rounded-lg">
             <AvatarImage src={helper.avatarUrl} />
             <AvatarFallback>
-              <User className="h-5 w-5 sm:h-6 sm:w-6 text-foreground" />
+              <User className="text-foreground" />
             </AvatarFallback>
           </Avatar>
         </Button>
@@ -82,6 +82,12 @@ const UserProfileSection: FC<UserProfileSectionProps> = async ({ session }) => {
           <Link href={ROUTES.PROFILE} className="cursor-pointer">
             <User className="mr-2 h-4 w-4" />
             <span>Profile</span>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={ROUTES.ORDERS} className="cursor-pointer">
+            <Package className="mr-2 h-4 w-4" />
+            <span>Orders</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>

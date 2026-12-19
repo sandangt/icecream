@@ -1,17 +1,18 @@
 'use client'
 
 import { Client, IMessage } from '@stomp/stompjs'
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { useEffect, useRef } from 'react'
 import SockJS from 'sockjs-client'
 
 import { WS_PATHS } from '@/lib/constants'
+import { ECHO_URL } from '@/lib/env'
 import { SessionHelper } from '@/lib/helpers'
 import { generateUrl } from '@/lib/utils'
-import { fetchNewMessages } from '@/repositories/echo'
+import { Session } from '@/models'
+import { fetchNewMessages, requestSetMessagesSeen } from '@/repositories/echo'
 import { FETCH_NEW_MESSAGES_BY_CUSTOMER_USERNAME } from '@/repositories/query-keys'
-import { ECHO_URL } from '@/lib/env'
 
 import { useNotiStore } from './states'
 
@@ -31,6 +32,14 @@ export const useNotification = () => {
   const session = useSession()
   const sessionHelper = new SessionHelper(session)
 
+  const { mutate: mutateMessagesSeen } = useMutation({
+    mutationFn: async ({ session, payload }: { session: Session; payload: string[] }) =>
+      requestSetMessagesSeen(session, payload),
+    onSuccess: () => {
+      setUnnoticed(false)
+    },
+  })
+
   return {
     getConnected,
     getNewMessages,
@@ -39,7 +48,7 @@ export const useNotification = () => {
     isUnnoticed,
     setUnnoticed,
     syncUpNewMessages: async () => {
-      const data = await queryClient.fetchQuery({
+      const data = await queryClient.query({
         queryKey: FETCH_NEW_MESSAGES_BY_CUSTOMER_USERNAME(sessionHelper.dataClient().username),
         queryFn: () => fetchNewMessages(sessionHelper.dataClient()),
       })
@@ -47,6 +56,14 @@ export const useNotification = () => {
         syncUp(data)
       }
       return getNewMessages()
+    },
+    seen: () => {
+      if (getNewMessageNum() === 0) return
+      const messages = getNewMessages()
+      mutateMessagesSeen({
+        session: sessionHelper.dataClient(),
+        payload: messages.map((item) => item.id),
+      })
     },
   }
 }
@@ -97,4 +114,27 @@ export const useConnectWs = () => {
       }
     }
   }, [sessionHelper.dataClient().accessToken, setConnected, setNewMessages])
+}
+
+const TAB_TITLE_COUNT_PATTERN = /^\(\d+\+?\) /
+const TAB_TITLE_COUNT_MAX = 99
+
+const stripTitleCount = (title: string) => title.replace(TAB_TITLE_COUNT_PATTERN, '')
+
+export const useTabNotiCount = (count: number) => {
+  useEffect(() => {
+    const label = count > TAB_TITLE_COUNT_MAX ? `${TAB_TITLE_COUNT_MAX}+` : String(count)
+    const apply = () => {
+      const base = stripTitleCount(document.title)
+      const next = count > 0 ? `(${label}) ${base}` : base
+      if (document.title !== next) document.title = next
+    }
+    apply()
+    const observer = new MutationObserver(apply)
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true })
+    return () => {
+      observer.disconnect()
+      document.title = stripTitleCount(document.title)
+    }
+  }, [count])
 }

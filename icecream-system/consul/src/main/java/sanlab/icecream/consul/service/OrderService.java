@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import sanlab.icecream.consul.dto.extended.OrderExtendedDto;
 import sanlab.icecream.consul.dto.payment.CreateInvoiceRequestDto;
 import sanlab.icecream.consul.dto.payment.PaymentWebhookRequestDto;
@@ -40,6 +39,7 @@ import java.util.stream.Collectors;
 
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ADDRESS_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_CUSTOMER_NOT_FOUND;
+import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_ORDER_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PAYMENT_NOT_FOUND;
 import static sanlab.icecream.consul.exception.ConsulErrorModel.REPOSITORY_PERSIST_DATA_FAILED;
 import static sanlab.icecream.fundamentum.constant.EPaymentMethod.COD;
@@ -56,8 +56,8 @@ public class OrderService {
     private final PaymentRepository paymentRepository;
     private final OrderNotificationQueueRepository orderNotiRepository;
     private final OrderMapper orderMapper;
-    private final String webhookHost;
     private final String storefrontUrl;
+    private final String paymentWebhookUrl;
 
     public OrderService(
         ProductRepository productRepository,
@@ -69,7 +69,7 @@ public class OrderService {
         OrderNotificationQueueRepository orderNotiRepository,
         OrderMapper orderMapper,
         @Value("${app.storefront.url}") String storefrontUrl,
-        @Value("${app.payment.webhook.host}") String webhookHost
+        @Value("${app.payment.webhook.url}") String paymentWebhookUrl
     ) {
         this.productRepository = productRepository;
         this.customerRepository = customerRepository;
@@ -80,14 +80,19 @@ public class OrderService {
         this.orderNotiRepository = orderNotiRepository;
         this.orderMapper = orderMapper;
         this.storefrontUrl = storefrontUrl;
-        this.webhookHost = webhookHost;
+        this.paymentWebhookUrl = paymentWebhookUrl;
     }
 
     @Transactional(readOnly = true)
-    public OrderExtendedDto get(UUID id) {
-        return orderRepository.findFirstByCustomer_UserId(id)
+    public List<OrderExtendedDto> getAll(UUID userId) {
+        return orderMapper.entityToExtendedDto(orderRepository.findAllByCustomer_UserIdOrderByModifiedAtDesc(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public OrderExtendedDto get(UUID userId, UUID orderId) {
+        return orderRepository.findFirstByIdAndCustomer_UserId(orderId, userId)
             .map(orderMapper::entityToExtendedDto)
-            .orElse(null);
+            .orElseThrow(() -> new IcRuntimeException(REPOSITORY_ORDER_NOT_FOUND, "id: %s".formatted(orderId)));
     }
 
     @Transactional
@@ -190,7 +195,6 @@ public class OrderService {
             .time(Instant.now().toEpochMilli())
             .orderId(order.getId())
             .deliveryMethod(order.getDeliveryMethod())
-            .deliveryMethod(order.getDeliveryMethod())
             .deliveryFee(String.valueOf(order.getDeliveryFee()))
             .paymentMethod(order.getPaymentMethod())
             .paymentStatus(order.getPaymentStatus())
@@ -201,12 +205,6 @@ public class OrderService {
     }
 
     private String buildWebhookUrl() {
-        String url = getBaseUrl() + "/webhook/payment";
-        return url.replace("localhost", webhookHost);
+        return paymentWebhookUrl.replace("localhost", "host.docker.internal");
     }
-
-    private static String getBaseUrl() {
-        return ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
-    }
-
 }

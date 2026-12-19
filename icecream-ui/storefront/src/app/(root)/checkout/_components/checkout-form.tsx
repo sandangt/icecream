@@ -1,13 +1,12 @@
 'use client'
 
-import * as z from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
 import { FC, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
+import * as z from 'zod'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -41,9 +40,9 @@ import {
 import { requestCreateOrder } from '@/repositories/consul'
 
 const formSchema = z.object({
-  addressId: z.string({ error: (_) => 'Please select a shipping address.' }),
-  deliveryMethod: z.string({ error: (_) => 'Please select a delivery method.' }),
-  paymentMethod: z.string({ error: (_) => 'Please select a payment method.' }),
+  addressId: z.string({ error: () => 'Please select a shipping address.' }),
+  deliveryMethod: z.string({ error: () => 'Please select a delivery method.' }),
+  paymentMethod: z.string({ error: () => 'Please select a payment method.' }),
   note: z.string().max(500, 'Note must be 500 characters or less.').optional(),
 })
 
@@ -65,7 +64,6 @@ export const CheckoutForm: FC<Props> = ({ customer }) => {
   const sessionHelper = new SessionHelper(session)
   const { cart, resetCart } = useCart()
   const { cartItems, totalCost, shippingCost, discount } = cart
-  const router = useRouter()
   const { addresses, primaryAddress } = customer
   const [selectedAddressId, setSelectedAddressId] = useState<string | null | undefined>(
     primaryAddress?.id,
@@ -90,7 +88,8 @@ export const CheckoutForm: FC<Props> = ({ customer }) => {
       toast.success('Thank you for your purchase. Your order is being processed.')
       resetCart()
       if (paymentUrl) {
-        router.push(paymentUrl)
+        // router.push(paymentUrl)
+        window.open(paymentUrl, '_blank', 'noopener,noreferrer')
       }
     },
   })
@@ -254,11 +253,7 @@ export const CheckoutForm: FC<Props> = ({ customer }) => {
                 />
               </div>
 
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-              >
+              <Button type="submit" size="lg" className="w-full">
                 Place Order
               </Button>
             </form>

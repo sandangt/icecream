@@ -12,7 +12,7 @@ const Page = () => (
       {[...Array(8)].map((_, i) => (
         <Card key={i} className="overflow-hidden shadow-lg">
           <CardHeader className="p-0">
-            <Skeleton className="aspect-[4/3] w-full" />
+            <Skeleton className="aspect-4/3 w-full" />
           </CardHeader>
           <CardContent className="p-4">
             <Skeleton className="h-6 w-3/4 mb-2" />

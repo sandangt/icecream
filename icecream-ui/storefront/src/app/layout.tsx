@@ -6,6 +6,7 @@ import {
   QueryProvider,
   ToastMessageProvider,
 } from '@/components/providers'
+
 import '@/global.css'
 import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/constants'
 import { ClientEnvConf } from '@/lib/env'

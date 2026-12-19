@@ -100,6 +100,32 @@ export interface Feedback {
   modifiedAt: number
 }
 
+export interface Order {
+  id: string
+  note?: string
+  discount?: number
+  totalPrice: number
+  deliveryFee: number
+  deliveryMethod: string
+  paymentMethod: string
+  orderStatus: string
+  deliveryStatus?: string
+  paymentStatus: string
+  paymentUrl?: string
+  createdAt: number
+  modifiedAt: number
+}
+
+export interface OrderItem {
+  id: string
+  quantity: number
+  note?: string
+  price: number
+  discount?: number
+  createdAt: number
+  modifiedAt: number
+}
+
 export interface NotificationMessage {
   id: string
   seen: boolean
@@ -134,6 +160,15 @@ export interface FeedbackExtended extends Feedback {
 
 export interface StockExtended extends Stock {
   address: Address
+}
+
+export interface OrderExtended extends Order {
+  orderItems: OrderItemExtended[]
+  address: Address
+}
+
+export interface OrderItemExtended extends OrderItem {
+  product: ProductExtended
 }
 //#endregion
 

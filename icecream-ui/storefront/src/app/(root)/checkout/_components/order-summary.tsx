@@ -46,7 +46,7 @@ export const OrderSummary = () => {
               </div>
             )
           })}
-          <hr className="my-2" />
+          <hr />
           <div className="flex justify-between">
             <span className="text-muted-foreground">Subtotal</span>
             <span>${totalCost.toFixed(2)}</span>
@@ -59,7 +59,7 @@ export const OrderSummary = () => {
             <span className="text-muted-foreground">Discount</span>
             <span>${discount.toFixed(2)}</span>
           </div>
-          <hr className="my-2" />
+          <hr />
           <div className="flex justify-between font-bold text-lg">
             <span>Total</span>
             <span>${finalCost.toFixed(2)}</span>

@@ -33,6 +33,7 @@ public enum ConsulErrorModel implements IcErrorModel {
     REPOSITORY_PAYMENT_NOT_FOUND("CONSUL-2008", "Payment ID not found", 798),
     REPOSITORY_STORE_IMAGE_FAILED("CONSUL-2009", "Failed to store image file", 799),
     REPOSITORY_PERSIST_DATA_FAILED("CONSUL-2010", "Error occurs when persisting data", 800),
+    REPOSITORY_ORDER_NOT_FOUND("CONSUL-2011", "Order not found", 801),
     //endregion
 
     //region Service layer

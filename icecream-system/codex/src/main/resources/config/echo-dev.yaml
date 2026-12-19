@@ -16,7 +16,7 @@ spring:
       database: ${MONGODB_ECHO_DB}
   cloud:
     function:
-      definition: helloRabbit;notifyPayment;notifyCheckout
+      definition: helloRabbit;notifyPayment;notifyCheckout;notifyPaymentOtp
     stream:
       bindings:
         notifyPayment-in-0:
@@ -26,6 +26,10 @@ spring:
         notifyCheckout-in-0:
           binder: rabbit-binder
           destination: icecream.consul.checkout.notify
+          group: echo-consumer-group
+        notifyPaymentOtp-in-0:
+          binder: rabbit-binder
+          destination: icecream.consul.payment-otp.notify
           group: echo-consumer-group
         helloRabbit-in-0:
           group: echo-consumer-group

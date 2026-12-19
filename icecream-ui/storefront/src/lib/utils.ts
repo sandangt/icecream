@@ -57,3 +57,6 @@ export const extractInitials = (name: string) => {
     .map((n) => n[0])
     .join('')
 }
+
+export const formatMoney = (value: number | undefined | null): string =>
+  `$${(value ?? 0).toFixed(2)}`

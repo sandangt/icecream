@@ -11,6 +11,10 @@ on:
         required: false
         type: string
         default: ""
+      node-version:
+        required: false
+        type: string
+        default: "26"
       ENV:
         type: string
         description: Environment
@@ -57,6 +61,8 @@ jobs:
           context: ${{ inputs.root-path }}
           file: ${{ inputs.root-path }}/Dockerfile
           push: true
+          build-args: |
+            NODE_VERSION=${{ inputs.node-version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ inputs.image-name }}

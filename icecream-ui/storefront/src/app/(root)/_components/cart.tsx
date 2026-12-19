@@ -31,11 +31,11 @@ export const AddToCartButton: FC<Props> = ({ product }) => {
     <div>
       <Button
         size="lg"
-        className="w-full md:w-auto bg-primary hover:bg-primary/90 text-primary-foreground"
+        className="w-full md:w-auto"
         aria-label="Add to cart"
         onClick={handleAddCart}
       >
-        <ShoppingCart className="mr-2 h-4 w-4" /> Add to Cart
+        <ShoppingCart /> Add to Cart
       </Button>
     </div>
   )

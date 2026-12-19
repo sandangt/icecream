@@ -18,11 +18,11 @@ import { ProductHelper } from '@/lib/helpers'
 
 export const CartDropdown = () => {
   const { addToCart, deleteItemFromCart, removeFromCart, cart, isCartEmpty } = useCart()
-  return (
+  return isCartEmpty() ? null : (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Shopping Cart" className="relative">
-          <ShoppingCart className="h-5 w-5 sm:h-6 sm:w-6 text-foreground" />
+          <ShoppingCart className="text-foreground" />
           {!isCartEmpty() ? (
             <Badge
               variant="destructive"
@@ -51,13 +51,13 @@ export const CartDropdown = () => {
                         <Image
                           src={productService.avatarUrl}
                           alt={productService.name}
-                          layout="fill"
-                          objectFit="cover"
+                          fill
+                          sizes="64px"
                           className="rounded-md object-cover"
                         />
                       </div>
                     </Link>
-                    <div className="flex-grow flex flex-col gap-1">
+                    <div className="grow flex flex-col gap-1">
                       <div className="flex justify-between items-start">
                         <Link
                           href={`/products/${productService.slug}`}
@@ -72,7 +72,7 @@ export const CartDropdown = () => {
                           onClick={() => deleteItemFromCart(productService.get())}
                           aria-label={`Remove ${productService.name}`}
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 />
                         </Button>
                       </div>
                       <div className="flex items-center justify-between mt-1">
@@ -84,7 +84,7 @@ export const CartDropdown = () => {
                             onClick={() => removeFromCart(inner.product)}
                             disabled={inner.quantity <= 1}
                           >
-                            <Minus className="h-3 w-3" />
+                            <Minus />
                           </Button>
                           <span className="text-sm font-medium w-5 text-center">
                             {inner.quantity}
@@ -95,7 +95,7 @@ export const CartDropdown = () => {
                             className="h-6 w-6"
                             onClick={() => addToCart(inner.product)}
                           >
-                            <Plus className="h-3 w-3" />
+                            <Plus />
                           </Button>
                         </div>
                         <p className="text-sm font-semibold">
@@ -113,10 +113,7 @@ export const CartDropdown = () => {
                 <span>Subtotal</span>
                 <span>${cart.totalCost.toFixed(2)}</span>
               </div>
-              <Button
-                asChild
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-              >
+              <Button asChild className="w-full">
                 <Link href="/cart">View Cart & Checkout</Link>
               </Button>
             </div>

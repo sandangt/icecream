@@ -32,18 +32,18 @@ export const ProductCard: FC<Props> = ({ data }) => {
     <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
       <Link href={ROUTES.PRODUCT_DETAILS(slug)} className="block">
         <CardHeader className="p-0">
-          <div className="aspect-[4/3] relative w-full">
+          <div className="aspect-4/3 relative w-full">
             <Image
               src={productService.avatarUrl}
               alt={name}
-              layout="fill"
-              objectFit="cover"
-              className="transition-transform duration-300 group-hover:scale-105"
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
         </CardHeader>
       </Link>
-      <CardContent className="p-4 flex-grow">
+      <CardContent className="p-4 grow">
         <Link href={ROUTES.PRODUCT_DETAILS(slug)}>
           <CardTitle className="text-lg font-headline mb-1 hover:text-primary transition-colors">
             {name}

@@ -28,7 +28,7 @@ vars:
       version: 1.1.0
     - name: mailpit
       path: './mailpit'
-      version: v1.28.2
+      version: v1.35.0
     - name: kafka
       path: './kafka'
       version: 7.8.4
@@ -55,13 +55,16 @@ vars:
       version: 2.17.4
     - name: icecream-identity
       path: '../icecream-system/identity'
-      version: 1.0.0
+      version: 1.0.1
     - name: debezium
       path: './debezium'
       version: 2.7.3.Final
     - name: icecream-payment
       path: './icecream-payment'
-      version: 1.0.0
+      version: 1.0.1
+    - name: nginx
+      path: './nginx'
+      version: 1.29-alpine
 
 tasks:
   build:

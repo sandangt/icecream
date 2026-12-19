@@ -1,6 +1,8 @@
 [submodule "icecream-system/dev-composes/stripe"]
 	path = icecream-system/dev-composes/stripe
 	url = https://github.com/sandangt/acquiremock.git
+	branch = happy-case
 [submodule "icecream-image/icecream-payment"]
 	path = icecream-image/icecream-payment
 	url = https://github.com/sandangt/acquiremock.git
+	branch = happy-case

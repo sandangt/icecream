@@ -24,7 +24,7 @@ import static sanlab.icecream.fundamentum.constant.TableName.ORDER_ITEM;
 @Getter
 @Setter
 @NoArgsConstructor
-public class OrderItem {
+public class OrderItem extends AbstractAuditEntity {
 
     @Id
     @GeneratedValue(strategy =  GenerationType.UUID)

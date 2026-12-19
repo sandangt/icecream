@@ -27,4 +27,8 @@ public class OrderDto {
     protected EOrderStatus orderStatus;
     protected EDeliveryStatus deliveryStatus;
     protected EPaymentStatus paymentStatus;
+    protected UUID paymentId;
+    protected String paymentUrl;
+    protected Long createdAt;
+    protected Long modifiedAt;
 }

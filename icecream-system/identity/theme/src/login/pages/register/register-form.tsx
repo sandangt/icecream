@@ -5,7 +5,7 @@ import type { RegisterFormProps } from './_models'
 
 const linkClass =
   'font-medium text-foreground underline underline-offset-4 decoration-primary decoration-2 ' +
-  'hover:decoration-foreground rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
+  'hover:decoration-foreground rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
 
 export const RegisterForm = (props: RegisterFormProps) => {
   const { kcContext, i18n, doUseDefaultCss, classes, UserProfileFormFields, doMakeUserConfirmPassword } = props

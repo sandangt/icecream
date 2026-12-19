@@ -8,7 +8,10 @@ export const ROUTES = {
   PROFILE: '/profile',
   PRODUCTS: '/products',
   PRODUCT_DETAILS: (slug: string) => `/products/${slug}`,
-  CART: '/carts',
+  CART: '/cart',
+  ORDERS: '/orders',
+  ORDER_DETAILS: (id: string) => `/orders/${id}`,
+  NOTIFICATIONS: '/notifications',
 
   //#region Error pages
   PRODUCT_NOT_FOUND: '/not-found/product',
@@ -25,7 +28,9 @@ export const API_PATHS = {
   ORDER: '/console/orders',
   //#endregion
   //#region ECHO
+  BELL_NOTIFICATION_ALL: '/echo/bell-notifications',
   BELL_NOTIFICATION_NEW_MESSAGES: '/echo/bell-notifications/new',
+  BELL_NOTIFICATION_SEEN_MESSAGES: '/echo/bell-notifications/seen',
   //#endregion
 }
 
@@ -67,6 +72,15 @@ interface IcecreamEnumInterface {
   formalText: string
 }
 
+/** Formal text for a backend enum name, falling back to the raw name for unknown values. */
+export const formalTextOf = (
+  enumMap: Record<number, IcecreamEnumInterface>,
+  name: string | undefined | null,
+): string => {
+  if (!name) return ''
+  return Object.values(enumMap).find((item) => item.name === name)?.formalText ?? name
+}
+
 //#region DeliveryMethod
 export enum EDeliveryMethod {
   Standard,
@@ -97,13 +111,56 @@ export const OrderStatus: Record<EOrderStatus, IcecreamEnumInterface> = {
 }
 //#endregion
 
+//#region PaymentStatus
+export enum EPaymentStatus {
+  Pending,
+  Completed,
+  Cancelled,
+}
+export const PaymentStatus: Record<EPaymentStatus, IcecreamEnumInterface> = {
+  [EPaymentStatus.Pending]: { name: 'PENDING', formalText: 'Pending' },
+  [EPaymentStatus.Completed]: { name: 'COMPLETED', formalText: 'Completed' },
+  [EPaymentStatus.Cancelled]: { name: 'CANCELLED', formalText: 'Cancelled' },
+}
+//#endregion
+
+//#region DeliveryStatus
+export enum EDeliveryStatus {
+  Preparing,
+  Delivering,
+  Delivered,
+  Cancelled,
+}
+export const DeliveryStatus: Record<EDeliveryStatus, IcecreamEnumInterface> = {
+  [EDeliveryStatus.Preparing]: { name: 'PREPARING', formalText: 'Preparing' },
+  [EDeliveryStatus.Delivering]: { name: 'DELIVERING', formalText: 'Delivering' },
+  [EDeliveryStatus.Delivered]: { name: 'DELIVERED', formalText: 'Delivered' },
+  [EDeliveryStatus.Cancelled]: { name: 'CANCELLED', formalText: 'Cancelled' },
+}
+//#endregion
+
+//#region BellNotificationType
+export enum EBellNotificationType {
+  Checkout,
+  Payment,
+  PaymentOtp,
+  Delivery,
+}
+export const BellNotificationType: Record<EBellNotificationType, IcecreamEnumInterface> = {
+  [EBellNotificationType.Checkout]: { name: 'CHECKOUT', formalText: 'Checkout' },
+  [EBellNotificationType.Payment]: { name: 'PAYMENT', formalText: 'Payment' },
+  [EBellNotificationType.PaymentOtp]: { name: 'PAYMENT_OTP', formalText: 'Payment OTP' },
+  [EBellNotificationType.Delivery]: { name: 'DELIVERY', formalText: 'Delivery' },
+}
+//#endregion
+
 //#region PaymentMethod
 export enum EPaymentMethod {
-  Cod,
+  // Cod,
   IcecreamPay,
 }
 export const PaymentMethod: Record<EPaymentMethod, IcecreamEnumInterface> = {
-  [EPaymentMethod.Cod]: { name: 'COD', formalText: 'Collect on Delivery' },
+  // [EPaymentMethod.Cod]: { name: 'COD', formalText: 'Collect on Delivery' },
   [EPaymentMethod.IcecreamPay]: { name: 'ICECREAM_PAY', formalText: 'IceCream E-Pay' },
 }
 //#endregion
